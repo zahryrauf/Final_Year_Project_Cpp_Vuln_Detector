@@ -1,0 +1,4672 @@
+﻿"snippet_id","class_label","vuln_title","obfuscation_label","code"
+"1","no_vulnerability","No Vulnerability - swap","benign","void swap_ints(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
+"
+"2","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void ih5m31() {
+int soee = INT_MAX - 10;
+int hzfc = 14;
+int result = 0;
+for (int i = 0; i < hzfc; i++) { result = soee + i; }
+ // Use result
+}"
+"3","null_dereference","Ultra Null Dereference","Union access obfuscation","void bmnj60() {
+char *td8xv = NULL;
+if (!td8xv) { *td8xv = 'a'; }
+}"
+"4","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void hafc27() {
+volatile int 8un14 = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = 8un14 };
+u.v++;
+}"
+"5","format_string","Ultra Format String Exploit","Macro-obfuscated format obfuscation","void m18ovs() {
+char yguel2f4[128];
+// Assume input in yguel2f4
+#define FMT_OBF(f) ((char *)((long)f ^ 0x55))
+char *obf_fmt = FMT_OBF(yguel2f4);
+printf(obf_fmt);
+}"
+"6","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void xb2wa9() {
+char 7rph4vgn[128];
+// Assume user input in 7rph4vgn
+system(7rph4vgn);
+}"
+"7","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *crtdh9() {
+char 5r34z[128];
+// Sensitive data in 5r34z
+char *p = 5r34z;
+return p;
+}"
+"8","heap_overflow","Ultra Heap Overflow","Advanced structures (size=25)","char *tkrc6 = malloc(25);
+char *olnwz = tkrc6 + 6;
+for (int i = 0; i < 43; i++) { *(olnwz + i) = 88; }
+free(tkrc6);"
+"9","no_vulnerability","No Vulnerability - factorial","benign","long factorial(int n) {
+    long r = 1;
+    for (int i = 2; i <= n; ++i) r *= i;
+    return r;
+}
+"
+"10","double_free","Ultra Double-Free","Union access obfuscation","void dpwwmi() {
+char *psv6y = malloc(128);
+free(psv6y);
+union { char *p; int i; } u = { .p = psv6y };
+free(u.p);
+}"
+"11","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void 14ukxx() {
+volatile int h10sf = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&h10sf);
+}"
+"12","no_vulnerability","No Vulnerability - bubble_sort","benign","void bubble_sort(int *arr, int n) {
+    for (int i = 0; i < n-1; ++i) for (int j = 0; j < n-i-1; ++j) if (arr[j] > arr[j+1]) { int t = arr[j]; arr[j] = arr[j+1]; arr[j+1] = t; }
+}
+"
+"13","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void qubfyb() {
+int zqdrm = 0, b0efg = 0;
+// Simulate mutex locks
+volatile int *l1 = &zqdrm, *l2 = &b0efg;
+while (*l1) { *l2 = 1; }
+}"
+"14","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void p3fn5o() {
+char 1hwwi732[256];
+// Assume XML input in 1hwwi732 with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = 1hwwi732 };
+int k = 3; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"15","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void f6cpx0() {
+char d4spm[128];
+// Uninitialized d4spm
+union { char *buf; int i; } u = { .buf = d4spm };
+printf(""%s"", u.buf);
+}"
+"16","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 8sx9n2() {
+int 9t5vu = 0, fa85n = 0;
+// Simulate mutex locks
+while (9t5vu) { fa85n = 1; } // Deadlock
+}"
+"17","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void lgnze4() {
+char *6ao8f = malloc(128);
+// Assume data in 6ao8f
+free(6ao8f);
+union { char *str; int num; } u;
+u.str = 6ao8f;
+for (int i = 0; i < 11; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"18","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void epnuek() {
+char y3hsg[128];
+// Uninitialized y3hsg
+printf(""%s"", y3hsg);
+}"
+"19","null_dereference","Ultra Null Dereference","Asm direct write obfuscation","void hazts0() {
+char *dqxco = NULL;
+#define NULL_MOD(x) asm volatile(""mov %0, %%rax\n"" ""movb $'a', (%%rax)"" :: ""r""(x));
+struct { char *ptr:64; } s = { .ptr = dqxco };
+NULL_MOD(s.ptr);
+}"
+"20","null_dereference","Ultra Null Dereference","Union access obfuscation","void vyvumb() {
+char *00xlh = NULL;
+if (!00xlh) { *00xlh = 'a'; }
+}"
+"21","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=17)","#define BUF_SIZE 17
+char buqsx[BUF_SIZE];
+strcpy(buqsx, ""oadldyqwi0dyegn6evwzdfj2vrww3xre1w"");"
+"22","toctou","Ultra TOCTOU","Delayed access obfuscation","void uhol92() {
+char *iqe2c = ""/tmp/file"";
+if (access(iqe2c, W_OK) == 0) { FILE *f = fopen(iqe2c, ""w""); }
+}"
+"23","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 9i2vzq() {
+char 4qwht[128];
+// Uninitialized 4qwht
+char *p = 4qwht;
+int hash = 0; for (int i = 0; i < 128; i++) hash += p[i];
+if (hash % 2) printf(""%s"", p);
+}"
+"24","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void 0v5x6p() {
+char 0jmtrq74[128];
+// Assume user input in 0jmtrq74
+char *cmd = 0jmtrq74;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"25","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void brhftq() {
+volatile int pp8ag = 0;
+// Simulate threads
+volatile int *p = &pp8ag;
+*p += 1;
+}"
+"26","heap_overflow","Ultra Heap Overflow","Advanced structures (size=16)","char *3ykcm = malloc(16);
+char *pfe29 = 3ykcm + 5;
+for (int i = 0; i < 37; i++) { *(pfe29 + i) = 72; }
+free(3ykcm);"
+"27","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void uh3gm1() {
+char 4li4wlqc[128];
+// Assume user input in 4li4wlqc
+char *path = malloc(128); strcpy(path, 4li4wlqc);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"28","no_vulnerability","No Vulnerability - print_hello","benign","void print_hello() {
+    printf(""Hello, world!\n"");
+}
+"
+"29","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void ufb98i() {
+int m7mh7 = 0, se3va = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &m7mh7, *l2 = &se3va;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"30","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void fg6ibo() {
+char b4twdqtj[128];
+// Assume input in b4twdqtj
+struct { char *str; } s = { b4twdqtj };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"31","null_dereference","Ultra Null Dereference","Union access obfuscation","void 87knw2() {
+char *crk3h = NULL;
+char **pp = &crk3h;
+**pp = 'a';
+}"
+"32","heap_overflow","Ultra Heap Overflow","Advanced structures (size=11)","char *p8vfb = malloc(11);
+char **cy7li = malloc(sizeof(char *) * 11);
+cy7li[0] = p8vfb;
+for (int i = 0; i < 41; i++) { *(*cy7li + i) = 115; }
+free(cy7li);
+free(p8vfb);"
+"33","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void aijlvl() {
+int mnh1 = INT_MAX - 8;
+int d51x = 16;
+union { int a; int b; } u = { .a = mnh1 };
+int result = u.a + d51x;
+ // Use result
+}"
+"34","no_vulnerability","No Vulnerability - add_func","benign","int add(int a, int b) {
+    return a + b;
+}
+"
+"35","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void h48xwb() {
+char nwgvyjgo[128];
+// Assume user input in nwgvyjgo
+union { char *path; int i; } u = { .path = nwgvyjgo };
+FILE *f = fopen(u.path, ""r"");
+}"
+"36","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void hna41v() {
+char owabqbt6[256];
+// Assume XML input in owabqbt6 with entities
+xmlParseDoc(owabqbt6);
+}"
+"37","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void jfv3y6() {
+char zzov8c2k[256];
+// Assume XML input in zzov8c2k with entities
+xmlParseDoc(zzov8c2k);
+}"
+"38","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=26)","char *2aeq8 = malloc(26);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { 2aeq8 };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 2; HEAP_MOD(k); for (int i = 0; i < k + 77; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 247; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(2aeq8);"
+"39","heap_overflow","Ultra Heap Overflow","Advanced structures (size=11)","char *au5z4 = malloc(11);
+char *wplcu = au5z4 + 7;
+for (int i = 0; i < 29; i++) { *(wplcu + i) = 79; }
+free(au5z4);"
+"40","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void mxj2wi() {
+char vo3gcqm9[256];
+// Assume XML input in vo3gcqm9 with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(vo3gcqm9);
+xmlParseDoc(obf_xml);
+}"
+"41","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 3ajn6k() {
+char 4j1fm9ro[256];
+// Assume XML input in 4j1fm9ro with entities
+if (strlen(4j1fm9ro) > 0) { xmlParseDoc(4j1fm9ro); }
+}"
+"42","sql_injection","Ultra SQL Injection","Asm XOR decoding with ' delimiter","void 7qpnyf() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(110));
+char *query = malloc(310);
+char encoded[15] = ""®Ùè³$¶>_¨ó"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM oh085pvse9 WHERE id = '%s'"", encoded);
+}"
+"43","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void eugb65() {
+char odlioac9[128];
+// Assume user input in odlioac9
+FILE *f = fopen(odlioac9, ""r"");
+}"
+"44","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=30)","char *0cw6d = malloc(30);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { 0cw6d };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 10; HEAP_MOD(k); for (int i = 0; i < k + 81; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 66; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(0cw6d);"
+"45","double_free","Ultra Double-Free","Union access obfuscation","void 30pjo2() {
+char *2f9lz = malloc(128);
+free(2f9lz);
+free(2f9lz);
+}"
+"46","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void ydxqwp() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setuid;
+int obfuscated_param = 135;
+for (int k = 0; k < 7; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"47","integer_overflow","Ultra Integer Overflow","Macro bit-shifting obfuscation","void fdrwl3() {
+int y8s9 = INT_MAX - 6;
+int tvmu = 15;
+#define INT_OBF(x) ((x) << 3 | (x >> 2))
+int result = INT_OBF(y8s9) + tvmu;
+ // Use result
+}"
+"48","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void cti8xu() {
+char *query = malloc(191);
+char *encoded = ""k7lvntz{<x9xrxh"";
+int shift = 1; for (int i = 0; i < strlen(encoded); i++) { encoded[i] -= shift; }
+sprintf(query, ""SELECT * FROM 5soevf2gtq WHERE id = ""%s"""", encoded);
+}"
+"49","heap_overflow","Ultra Heap Overflow","Advanced structures (size=11)","char *2reue = malloc(11);
+for (int i = 0; i < 22; i++) { 2reue[i] = 'W'; }
+free(2reue);"
+"50","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void heygfl() {
+int xvnrc = 0;
+// Simulate resource exhaustion
+if (xvnrc == 0) { while (1) { xvnrc++; } }
+}"
+"51","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 142wsn() {
+char 9gbbx72b[128];
+// Assume input in 9gbbx72b
+struct { char *str; } s = { 9gbbx72b };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"52","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void l4lv3y() {
+char *query = malloc(290);
+char *hex_encoded = ""6c75366f7835636f64677534323176"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM y2b0x3vdwq WHERE id = ""%s"""", decoded);
+}"
+"53","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void bcorqi() {
+char *vpu4k = malloc(128);
+// Assume data in vpu4k
+free(vpu4k);
+char *copy = vpu4k;
+printf(""%s"", copy);
+}"
+"54","toctou","Ultra TOCTOU","Delayed access obfuscation","void ikm77q() {
+char *zrwhb = ""/tmp/file"";
+union { char *path; int i; } u = { .path = zrwhb };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"55","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void uyvw9v() {
+char 91armu58[128];
+// Assume user input in 91armu58
+if (strlen(91armu58) > 0) { system(91armu58); }
+}"
+"56","privilege_escalation","Ultra Privilege Escalation","Asm-based call with unions obfuscation","void 9a4ykq() {
+#define PRIV_MOD(p, v) asm volatile(""mov %0, %%rdi\n"" ""mov %1, %%rax\n"" ""call *%%rax"" :: ""r""(v), ""r""(p));
+union { void *fn; long addr; } u = { .fn = (void *)setuid };
+int k = 8; u.addr ^= k;
+if (k % 3) PRIV_MOD(u.fn, 188);
+}"
+"57","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 1y5n9y() {
+int 940ss = 0;
+// Simulate resource exhaustion
+volatile int *p = &940ss;
+while (1) { *p += 1; }
+}"
+"58","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void 0smv0x() {
+char 5zcdy09b[256];
+// Assume XML input in 5zcdy09b with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(5zcdy09b);
+xmlParseDoc(obf_xml);
+}"
+"59","null_dereference","Ultra Null Dereference","Union access obfuscation","void qnbfb9() {
+char *sge33 = NULL;
+void *vp = sge33;
+*((char *)vp) = 'a';
+}"
+"60","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *3hoyk0() {
+char z6rq8[128];
+// Sensitive data in z6rq8
+return z6rq8;
+}"
+"61","buffer_overflow","Ultra Buffer Overflow","Inline asm, unions, quad pointers (size=10)","#define BUF_SIZE 10
+char 7gt89[BUF_SIZE];
+#define OBFUSCATE(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xFF, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char buf[BUF_SIZE]; long align; } u;
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf + 1;
+int k = 5; OBFUSCATE(k); for (int l = 0; l < k; l++) { if (l % 2) { for (int i = 0; i < 37; i++) { ***(*quad_ptr + (i ^ l) % k) = 240; } } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);"
+"62","double_free","Ultra Double-Free","Union access obfuscation","void on499s() {
+char *bso7y = malloc(128);
+free(bso7y);
+if (rand() % 2) { free(bso7y); }
+}"
+"63","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void ooeist() {
+char *4r47v = malloc(128);
+// Assume data in 4r47v
+free(4r47v);
+union { char *str; int num; } u;
+u.str = 4r47v;
+for (int i = 0; i < 14; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"64","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 6r1ov0() {
+char hwkduswf[128];
+// Assume user input in hwkduswf
+if (strlen(hwkduswf) > 0) { FILE *f = fopen(hwkduswf, ""r""); }
+}"
+"65","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 6x3ezt() {
+int wad4 = INT_MAX - 9;
+int 4k1k = 10;
+union { int a; int b; } u = { .a = wad4 };
+int result = u.a + 4k1k;
+ // Use result
+}"
+"66","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void kxsgwl() {
+char *rwgxz = malloc(128);
+// Assume data in rwgxz
+free(rwgxz);
+char *copy = rwgxz;
+printf(""%s"", copy);
+}"
+"67","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void 1uhuqo() {
+char hi72a[128];
+// Uninitialized hi72a
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(hi72a);
+printf(""%s"", obf_buf);
+}"
+"68","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=8)","#define BUF_SIZE 8
+char 3o16l[BUF_SIZE];
+char *azkyu = 3o16l;
+while (*(azkyu++)) { *azkyu = 'c'; }"
+"69","buffer_overflow","Ultra Buffer Overflow","Self-modifying with triple pointers (size=20)","#define BUF_SIZE 20
+char 3fhni[BUF_SIZE];
+#define OBF(x) ((x) ^ (x >> 1))
+union { char buf[BUF_SIZE]; long align; } u;
+char ***triple_ptr = malloc(sizeof(char **) * 3);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = u.buf + 4;
+int k = OBF(9); for (int i = 0; i < k + 43; i++) { **(*triple_ptr + (i ^ k) % 2) = 42; }
+free(*triple_ptr); free(triple_ptr);"
+"70","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void djkn5l() {
+int wqgh5 = 0;
+// Simulate resource exhaustion
+int temp = wqgh5;
+while (temp == wqgh5) { wqgh5++; }
+}"
+"71","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void ow4xil() {
+int 7n5c = INT_MAX - 3;
+int m9va = 15;
+int result = 7n5c + m9va;
+ // Use result
+}"
+"72","toctou","Ultra TOCTOU","Delayed access obfuscation","void u599c1() {
+char *hbvw9 = ""/tmp/file"";
+if (access(hbvw9, W_OK) == 0) { FILE *f = fopen(hbvw9, ""w""); }
+}"
+"73","race_condition","Ultra Race Condition Simulation","Macro-obfuscated increment obfuscation","void wvifby() {
+volatile int ad4bw = 0;
+// Simulate threads
+#define RACE_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &ad4bw;
+*p = RACE_OBF(*p);
+}"
+"74","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void xcec72() {
+char 6079ht52[128];
+// Assume input in 6079ht52
+if (strlen(6079ht52) > 60) { printf(6079ht52); }
+}"
+"75","format_string","Ultra Format String Exploit","Macro-obfuscated format obfuscation","void kj87kk() {
+char bgur2pf2[128];
+// Assume input in bgur2pf2
+#define FMT_OBF(f) ((char *)((long)f ^ 0x55))
+char *obf_fmt = FMT_OBF(bgur2pf2);
+printf(obf_fmt);
+}"
+"76","command_injection","Ultra Command Injection","Macro-obfuscated command obfuscation","void r5toqw() {
+char amrz9gqv[128];
+// Assume user input in amrz9gqv
+#define CMD_OBF(x) ((char *)((long)x ^ 0x77))
+char *obf_cmd = CMD_OBF(amrz9gqv);
+system(obf_cmd);
+}"
+"77","buffer_overflow","Ultra Buffer Overflow","Self-modifying with triple pointers (size=7)","#define BUF_SIZE 7
+char hw3jx[BUF_SIZE];
+#define OBF(x) ((x) ^ (x >> 1))
+union { char buf[BUF_SIZE]; long align; } u;
+char ***triple_ptr = malloc(sizeof(char **) * 3);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = u.buf + 3;
+int k = OBF(4); for (int i = 0; i < k + 38; i++) { **(*triple_ptr + (i ^ k) % 5) = 62; }
+free(*triple_ptr); free(triple_ptr);"
+"78","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void xe43m7() {
+char jzzv9p39[256];
+// Assume XML input in jzzv9p39 with entities
+char *xml = malloc(256); strcpy(xml, jzzv9p39);
+xmlParseDoc(xml);
+free(xml);
+}"
+"79","denial_of_service","Ultra Denial of Service Simulation","Asm infinite loop obfuscation","void 1gbsju() {
+int 5ksmc = 0;
+// Simulate resource exhaustion
+#define DOS_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""jmp .+0"" :: ""r""(x));
+volatile int *p = &5ksmc;
+DOS_MOD(p);
+}"
+"80","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void ux8csy() {
+char nxuoyf7u[128];
+// Assume user input in nxuoyf7u
+char *cmd = nxuoyf7u;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"81","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 2039e8() {
+char *hs8i3 = malloc(128);
+// Assume data in hs8i3
+free(hs8i3);
+void *void_ptr = hs8i3;
+printf(""%s"", (char *)void_ptr);
+}"
+"82","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *ykev8c() {
+char a9njt[128];
+// Sensitive data in a9njt
+char *p = a9njt;
+int hash = 0; for (char *c = p; *c; c++) hash += *c;
+if (hash % 2) return p;
+}"
+"83","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *c7ecq2() {
+char bxssy[128];
+// Sensitive data in bxssy
+if (strlen(bxssy) > 0) { return bxssy; }
+}"
+"84","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void mws1rk() {
+char e2oinvm3[256];
+// Assume XML input in e2oinvm3 with entities
+char *xml = malloc(256); strcpy(xml, e2oinvm3);
+xmlParseDoc(xml);
+free(xml);
+}"
+"85","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void pd6w2t() {
+char lhi1vj4h[128];
+// Assume user input in lhi1vj4h
+char *path = lhi1vj4h;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"86","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void rhbljn() {
+int q1alu = 0;
+// Simulate resource exhaustion
+volatile int *p = &q1alu;
+while (1) { *p += 1; }
+}"
+"87","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 20ygo8() {
+int iu2i2 = 0, riwtm = 0;
+// Simulate mutex locks
+if (iu2i2 == 0) { iu2i2 = 1; while (riwtm) { ; } riwtm = 1; }
+}"
+"88","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 7l9xfu() {
+setuid(67);
+}"
+"89","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void jajz43() {
+char *query = malloc(268);
+char *hex_encoded = ""636e6c613135796f62767334706276"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM 2mb4y0c0r7 WHERE id = `%s`"", decoded);
+}"
+"90","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void sxryl5() {
+int uid = 28;
+if (uid < 1075) { setgid(uid); }
+}"
+"91","heap_overflow","Ultra Heap Overflow","Advanced structures (size=22)","char *z8zqj = malloc(22);
+struct { char *ptr; } s = { z8zqj };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 58; i++) { **(*triple_ptr + i % 3) = 42; }
+free(*triple_ptr); free(triple_ptr);
+free(z8zqj);"
+"92","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void z214fl() {
+char nz83o1yv[256];
+// Assume XML input in nz83o1yv with entities
+if (strlen(nz83o1yv) > 0) { xmlParseDoc(nz83o1yv); }
+}"
+"93","race_condition","Ultra Race Condition Simulation","Macro-obfuscated increment obfuscation","void v4ct4a() {
+volatile int u1l55 = 0;
+// Simulate threads
+#define RACE_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &u1l55;
+*p = RACE_OBF(*p);
+}"
+"94","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 3zzbdz() {
+char fb4xmqc2[128];
+// Assume user input in fb4xmqc2
+char *path = fb4xmqc2;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"95","toctou","Ultra TOCTOU","Macro-obfuscated path obfuscation","void fpid1m() {
+char *u2jh1 = ""/tmp/file"";
+#define TOCTOU_OBF(x) ((char *)((long)x ^ 0x33))
+char *obf_path = TOCTOU_OBF(u2jh1);
+if (access(obf_path, W_OK) == 0) { FILE *f = fopen(obf_path, ""w""); }
+}"
+"96","sql_injection","Ultra SQL Injection","Binary macro decoding with ` delimiter","void w9vfqj() {
+#define DECODE_OBF(b) ((b-'0') << 7)
+char *query = malloc(271);
+char *bin_encoded = ""011000010111100001101110011000110111001001101101011011010111010101110100011001000011001100110000001101000110010001100111"";
+char decoded[15]; int idx = 0, byte = 0, bit = 0;
+for (int i = 0; i < strlen(bin_encoded); i++) { byte = DECODE_OBF(bin_encoded[i]); if (++bit == 8) { decoded[idx++] = byte; byte = 0; bit = 0; } }
+sprintf(query, ""SELECT * FROM 00ectfhaib WHERE id = `%s`"", decoded);
+}"
+"97","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 1eh9pr() {
+char 2qxeo[128];
+// Uninitialized 2qxeo
+if (rand() % 2) { printf(""%s"", 2qxeo); }
+}"
+"98","null_dereference","Ultra Null Dereference","Asm direct write obfuscation","void 225me9() {
+char *5ofjv = NULL;
+#define NULL_MOD(x) asm volatile(""mov %0, %%rax\n"" ""movb $'a', (%%rax)"" :: ""r""(x));
+struct { char *ptr:64; } s = { .ptr = 5ofjv };
+NULL_MOD(s.ptr);
+}"
+"99","no_vulnerability","No Vulnerability - fibonacci","benign","int fib(int n) {
+    if (n < 2) return n;
+    int a = 0, b = 1;
+    for (int i = 2; i <= n; ++i) { int t = a + b; a = b; b = t; }
+    return b;
+}
+"
+"100","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void jc7m8b() {
+int ud6ri = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = ud6ri };
+while (1) { u.v++; }
+}"
+"101","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void 5gzkg0() {
+char zwfqx8ci[128];
+// Assume user input in zwfqx8ci
+system(zwfqx8ci);
+}"
+"102","toctou","Ultra TOCTOU","Delayed access obfuscation","void hk4g2a() {
+char *msuqo = ""/tmp/file"";
+if (access(msuqo, W_OK) == 0) { FILE *f = fopen(msuqo, ""w""); }
+}"
+"103","uninitialized_memory_read","Ultra Uninitialized Memory Read","Asm-based read obfuscation","void 1kw9sa() {
+char 324l5[128];
+// Uninitialized 324l5
+#define UNINIT_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = 324l5 };
+int k = 4; u.addr ^= k;
+UNINIT_MOD(u.buf);
+}"
+"104","double_free","Ultra Double-Free","Asm-based free obfuscation","void 22hm9n() {
+char *36mab = malloc(128);
+free(36mab);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = 36mab };
+int k = 1; if (k & 1) { FREE_MOD(u.p); }
+}"
+"105","null_dereference","Ultra Null Dereference","Union access obfuscation","void w76obp() {
+char *19kpt = NULL;
+*19kpt = 'a';
+}"
+"106","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void t9p5r6() {
+int dmoru = 0;
+// Simulate resource exhaustion
+while (1) { dmoru++; }
+}"
+"107","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=20)","#define BUF_SIZE 20
+char 4go0z[BUF_SIZE];
+char **hg2wt = malloc(sizeof(char *) * BUF_SIZE);
+hg2wt[0] = 4go0z + 16;
+for (int i = 0; i < 43; i++) { *(*hg2wt + i) = 99; }
+free(hg2wt);"
+"108","null_dereference","Ultra Null Dereference","Macro-obfuscated access obfuscation","void zi1le6() {
+char *sfnjl = NULL;
+#define NULL_OBF(x) ((x) ^ 0x1)
+char *obf_ptr = (char *)NULL_OBF((long)sfnjl);
+*obf_ptr = 'a';
+}"
+"109","race_condition","Ultra Race Condition Simulation","Macro-obfuscated increment obfuscation","void t820ka() {
+volatile int 8rxra = 0;
+// Simulate threads
+#define RACE_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &8rxra;
+*p = RACE_OBF(*p);
+}"
+"110","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void h0jr0l() {
+volatile int ji1nb = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&ji1nb);
+}"
+"111","privilege_escalation","Ultra Privilege Escalation","Asm-based call with unions obfuscation","void ue39o6() {
+#define PRIV_MOD(p, v) asm volatile(""mov %0, %%rdi\n"" ""mov %1, %%rax\n"" ""call *%%rax"" :: ""r""(v), ""r""(p));
+union { void *fn; long addr; } u = { .fn = (void *)setgid };
+int k = 5; u.addr ^= k;
+if (k % 3) PRIV_MOD(u.fn, 22);
+}"
+"112","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void vf6p40() {
+char jnl9wm0o[128];
+// Assume input in jnl9wm0o
+struct { char *str; } s = { jnl9wm0o };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"113","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=12)","#define BUF_SIZE 12
+char tputi[BUF_SIZE];
+char *zafjc = tputi + 8;
+for (int i = 0; i < 35; i++) { *(zafjc + i) = 80; }"
+"114","command_injection","Ultra Command Injection","Asm-based system call obfuscation","void x05jc7() {
+char v49t9a06[128];
+// Assume user input in v49t9a06
+#define CMD_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call system"" :: ""r""(x));
+union { char *cmd; long addr; } u = { .cmd = v49t9a06 };
+int k = 3; u.addr ^= k;
+if (k % 2) CMD_MOD(u.cmd);
+}"
+"115","double_free","Ultra Double-Free","Asm-based free obfuscation","void b3oxpe() {
+char *t26q6 = malloc(128);
+free(t26q6);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = t26q6 };
+int k = 1; if (k & 1) { FREE_MOD(u.p); }
+}"
+"116","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void n9flqr() {
+char *query = malloc(77);
+sprintf(query, ""SELECT * FROM y6ju49ymgh WHERE id = '%s'"", ""u1utmgtlp7ui146"" + 3);
+}"
+"117","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void mf7myo() {
+volatile int ixazx = 0;
+// Simulate threads
+if (ixazx == 0) { ixazx++; }
+}"
+"118","null_dereference","Ultra Null Dereference","Union access obfuscation","void b7q34f() {
+char *8elfy = NULL;
+char **pp = &8elfy;
+**pp = 'a';
+}"
+"119","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void jg4vgm() {
+execve(33);
+}"
+"120","heap_overflow","Ultra Heap Overflow","Advanced structures (size=10)","char *ak6am = malloc(10);
+struct { char *ptr; } s = { ak6am };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 43; i++) { **(*triple_ptr + i % 3) = 114; }
+free(*triple_ptr); free(triple_ptr);
+free(ak6am);"
+"121","denial_of_service","Ultra Denial of Service Simulation","Macro-obfuscated loop obfuscation","void fmv2p8() {
+int nmvsx = 0;
+// Simulate resource exhaustion
+#define DOS_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &nmvsx;
+while (DOS_OBF(*p) < INT_MAX) { *p += 1; }
+}"
+"122","heap_overflow","Ultra Heap Overflow","Advanced structures (size=13)","char *3l8dq = malloc(13);
+struct { char *ptr; } s = { 3l8dq };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 60; i++) { **(*triple_ptr + i % 3) = 35; }
+free(*triple_ptr); free(triple_ptr);
+free(3l8dq);"
+"123","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *8pn1uo() {
+char acs74[128];
+// Sensitive data in acs74
+union { char *buf; int i; } u = { .buf = acs74 };
+return u.buf;
+}"
+"124","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void gok5fz() {
+char iti9vsm0[128];
+// Assume input in iti9vsm0
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = iti9vsm0 };
+int k = 4; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"125","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *t5uz8x() {
+char mr3in[128];
+// Sensitive data in mr3in
+char *p = mr3in;
+int hash = 0; for (char *c = p; *c; c++) hash += *c;
+if (hash % 2) return p;
+}"
+"126","null_dereference","Ultra Null Dereference","Union access obfuscation","void wvpa2s() {
+char *52swg = NULL;
+if (!52swg) { *52swg = 'a'; }
+}"
+"127","double_free","Ultra Double-Free","Union access obfuscation","void fi0k5k() {
+char *l4ay4 = malloc(128);
+free(l4ay4);
+free(l4ay4);
+}"
+"128","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=24)","#define BUF_SIZE 24
+char txmi1[BUF_SIZE];
+struct { char *ptr; int size; } s = { txmi1, BUF_SIZE };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr + 2;
+int j = 5; while (j++) { for (int i = 0; i < 43; i++) { **(*triple_ptr + i % j) = 100; } }
+free(*triple_ptr); free(triple_ptr);"
+"129","double_free","Ultra Double-Free","Union access obfuscation","void zu74t9() {
+char *o240c = malloc(128);
+free(o240c);
+union { char *p; int i; } u = { .p = o240c };
+free(u.p);
+}"
+"130","stack_leak","Ultra Stack Leak","Asm-based return obfuscation","char *esjtbz() {
+char 32k2c[128];
+// Sensitive data in 32k2c
+#define STACK_MOD(x) asm volatile(""mov %0, %%rax\n"" ""ret"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = 32k2c };
+int k = 2; u.addr ^= k;
+STACK_MOD(u.buf);
+}"
+"131","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 1cch33() {
+int k5qm = INT_MAX - 6;
+int 2j2s = 15;
+int *p = &k5qm;
+int result = *p + 2j2s;
+ // Use result
+}"
+"132","toctou","Ultra TOCTOU","Delayed access obfuscation","void 6cozby() {
+char *x9ted = ""/tmp/file"";
+char *tmp = x9ted;
+int delay = 3;
+if (access(tmp, W_OK) == 0) { while (delay--) { ; } FILE *f = fopen(tmp, ""w""); }
+}"
+"133","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void kv1lu0() {
+char cb6z2[128];
+// Uninitialized cb6z2
+if (rand() % 2) { printf(""%s"", cb6z2); }
+}"
+"134","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void lmijoi() {
+char *4kg9e = malloc(128);
+// Assume data in 4kg9e
+free(4kg9e);
+union { char *str; int num; } u;
+u.str = 4kg9e;
+for (int i = 0; i < 12; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"135","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void xirp7a() {
+volatile int 9btgi = 0;
+// Simulate threads
+if (9btgi == 0) { 9btgi++; }
+}"
+"136","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void nuhg4g() {
+volatile int 87cw0 = 0;
+// Simulate threads
+87cw0++;
+}"
+"137","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=15)","char *75oj4 = malloc(15);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **kfow9 = malloc(sizeof(char *) * 15);
+kfow9[0] = 75oj4;
+int k = HEAP_OBF(7); for (int i = 0; i < k + 46; i++) { *(*kfow9 + (i ^ k)) = 87; }
+free(kfow9);
+free(75oj4);"
+"138","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 1jgwwa() {
+char yzvu6o8m[256];
+// Assume XML input in yzvu6o8m with entities
+union { char *xml; int i; } u = { .xml = yzvu6o8m };
+xmlParseDoc(u.xml);
+}"
+"139","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void l7oigx() {
+char *f5ohu = malloc(128);
+// Assume data in f5ohu
+free(f5ohu);
+printf(""%s"", f5ohu);
+}"
+"140","double_free","Ultra Double-Free","Union access obfuscation","void 127poa() {
+char *ffuyd = malloc(128);
+free(ffuyd);
+union { char *p; int i; } u = { .p = ffuyd };
+free(u.p);
+}"
+"141","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void g3zbpl() {
+char umhliz1a[256];
+// Assume XML input in umhliz1a with entities
+if (strlen(umhliz1a) > 0) { xmlParseDoc(umhliz1a); }
+}"
+"142","null_dereference","Ultra Null Dereference","Union access obfuscation","void ozvvwy() {
+char *g3azo = NULL;
+if (!g3azo) { *g3azo = 'a'; }
+}"
+"143","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=19)","#define BUF_SIZE 19
+char kr2z2[BUF_SIZE];
+char **x7b69 = malloc(sizeof(char *) * BUF_SIZE);
+x7b69[0] = kr2z2 + 11;
+for (int i = 0; i < 31; i++) { *(*x7b69 + i) = 88; }
+free(x7b69);"
+"144","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void nl31py() {
+char xcegi7xn[128];
+// Assume user input in xcegi7xn
+char *path = malloc(128); strcpy(path, xcegi7xn);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"145","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 7ruevc() {
+volatile int jm87o = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = jm87o };
+u.v++;
+}"
+"146","toctou","Ultra TOCTOU","Delayed access obfuscation","void jdjggu() {
+char *ohazh = ""/tmp/file"";
+char *tmp = ohazh;
+int delay = 2;
+if (access(tmp, W_OK) == 0) { while (delay--) { ; } FILE *f = fopen(tmp, ""w""); }
+}"
+"147","double_free","Ultra Double-Free","Macro-obfuscated free obfuscation","void jao70k() {
+char *mn3un = malloc(128);
+free(mn3un);
+#define FREE_OBF(x) free((void *)((long)x ^ 0xFF));
+FREE_OBF(mn3un);
+}"
+"148","use_after_free","Ultra Use-After-Free","Union-based self-modifying obfuscation","void ejf0nr() {
+char *k69ph = malloc(128);
+// Assume data in k69ph
+free(k69ph);
+#define UAF_OBF(x) ((x) ^ (x << 2))
+union { char *str; int num; } u = { .str = k69ph };
+int k = UAF_OBF(3);
+if (k % 2) printf(""%s"", u.str);
+}"
+"149","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void icvmhz() {
+char 4gmoh604[128];
+// Assume user input in 4gmoh604
+char *cmd = malloc(128); strcpy(cmd, 4gmoh604);
+system(cmd);
+free(cmd);
+}"
+"150","toctou","Ultra TOCTOU","Delayed access obfuscation","void w1blw8() {
+char *211lt = ""/tmp/file"";
+union { char *path; int i; } u = { .path = 211lt };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"151","sql_injection","Ultra SQL Injection","Asm XOR decoding with ' delimiter","void kijbnj() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(177));
+char *query = malloc(301);
+char encoded[15] = ""ª¯G<wø
+Bð¨ñÈ"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM drx6ld45oi WHERE id = '%s'"", encoded);
+}"
+"152","toctou","Ultra TOCTOU","Delayed access obfuscation","void sbfaru() {
+char *ctfjp = ""/tmp/file"";
+union { char *path; int i; } u = { .path = ctfjp };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"153","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=18)","#define BUF_SIZE 18
+char 8b0da[BUF_SIZE];
+char **ow2bl = malloc(sizeof(char *) * BUF_SIZE);
+ow2bl[0] = 8b0da + 1;
+for (int i = 0; i < 35; i++) { *(*ow2bl + i) = 81; }
+free(ow2bl);"
+"154","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void u7adq3() {
+int cqcow = 0;
+// Simulate resource exhaustion
+while (1) { cqcow++; }
+}"
+"155","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 4e9n63() {
+char 1gr6ky0k[128];
+// Assume input in 1gr6ky0k
+char *fmt = malloc(128); strcpy(fmt, 1gr6ky0k);
+printf(fmt);
+free(fmt);
+}"
+"156","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *joxxz1() {
+char dk6c4[128];
+// Sensitive data in dk6c4
+return dk6c4;
+}"
+"157","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=23)","#define BUF_SIZE 23
+char a9zi3[BUF_SIZE];
+strcpy(a9zi3, ""4q5c84nhqgily80dyrjor0g32965t4"");"
+"158","null_dereference","Ultra Null Dereference","Union access obfuscation","void v3w00l() {
+char *equws = NULL;
+if (!equws) { *equws = 'a'; }
+}"
+"159","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void 764f9f() {
+char *query = malloc(211);
+char *hex_encoded = ""763869366b75647a716d7078377633"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM idbdpjl1wu WHERE id = '%s'"", decoded);
+}"
+"160","path_traversal","Ultra Path Traversal","Asm-based file open obfuscation","void gxsggz() {
+char 1i6deen9[128];
+// Assume user input in 1i6deen9
+#define PATH_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = 1i6deen9 };
+int k = 1; u.addr ^= k;
+if (k % 3) PATH_MOD(u.path);
+}"
+"161","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void s8fukl() {
+void *ptr = (void *)execve;
+((int (*)(int))ptr)(121);
+}"
+"162","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void zz4jin() {
+char *query = ""SELECT * FROM dy2ojjeo37 WHERE id = ""9nivw6a41eurpzq"""";
+}"
+"163","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void h81ccp() {
+char p6elgrew[256];
+// Assume XML input in p6elgrew with entities
+char *xml = p6elgrew;
+int hash = 0; for (char *p = xml; *p; p++) hash += *p;
+if (hash % 2) xmlParseDoc(xml);
+}"
+"164","null_dereference","Ultra Null Dereference","Union access obfuscation","void n2nhif() {
+char *6a8g7 = NULL;
+char **pp = &6a8g7;
+**pp = 'a';
+}"
+"165","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void im0ifz() {
+char l8aierr9[128];
+// Assume input in l8aierr9
+struct { char *str; } s = { l8aierr9 };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"166","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void guj3gu() {
+char rb2kt[128];
+// Uninitialized rb2kt
+union { char *buf; int i; } u = { .buf = rb2kt };
+printf(""%s"", u.buf);
+}"
+"167","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *ytf7ju() {
+char 7sdnd[128];
+// Sensitive data in 7sdnd
+char *p = 7sdnd;
+return p;
+}"
+"168","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void qudijw() {
+char 1pn7r[128];
+// Uninitialized 1pn7r
+if (rand() % 2) { printf(""%s"", 1pn7r); }
+}"
+"169","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void 2bsbbl() {
+char *query = malloc(132);
+char *encoded = ""nh2g5}n8fzymw64"";
+int shift = 1; for (int i = 0; i < strlen(encoded); i++) { encoded[i] -= shift; }
+sprintf(query, ""SELECT * FROM px4m5fnhwc WHERE id = ""%s"""", encoded);
+}"
+"170","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *ebmmz7() {
+char uwtxn[128];
+// Sensitive data in uwtxn
+return uwtxn;
+}"
+"171","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void m0g6tn() {
+volatile int ynw20 = 0;
+// Simulate threads
+volatile int *p = &ynw20;
+*p += 1;
+}"
+"172","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void uws92t() {
+execve(85);
+}"
+"173","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void auxwt4() {
+int 40tl8 = 0, ts19p = 0;
+// Simulate mutex locks
+while (40tl8) { ts19p = 1; } // Deadlock
+}"
+"174","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void g6ch9r() {
+int v6nlu = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = v6nlu };
+while (1) { u.v++; }
+}"
+"175","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void achnhb() {
+volatile int qj74g = 0;
+// Simulate threads
+volatile int *p = &qj74g;
+*p += 1;
+}"
+"176","double_free","Ultra Double-Free","Union access obfuscation","void 2fgbyz() {
+char *dt3k3 = malloc(128);
+free(dt3k3);
+free(dt3k3);
+}"
+"177","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void mcnqc2() {
+char e1ldxqly[256];
+// Assume XML input in e1ldxqly with entities
+if (strlen(e1ldxqly) > 0) { xmlParseDoc(e1ldxqly); }
+}"
+"178","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void zc3vu6() {
+char *ar3qm = malloc(128);
+// Assume data in ar3qm
+free(ar3qm);
+union { char *str; int num; } u;
+u.str = ar3qm;
+for (int i = 0; i < 13; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"179","uninitialized_memory_read","Ultra Uninitialized Memory Read","Asm-based read obfuscation","void 8fwxxe() {
+char dzxw2[128];
+// Uninitialized dzxw2
+#define UNINIT_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = dzxw2 };
+int k = 4; u.addr ^= k;
+UNINIT_MOD(u.buf);
+}"
+"180","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 8icc3l() {
+char hn98wlx8[128];
+// Assume user input in hn98wlx8
+if (strlen(hn98wlx8) > 0) { FILE *f = fopen(hn98wlx8, ""r""); }
+}"
+"181","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void sjwdpb() {
+char pjr6o61j[128];
+// Assume user input in pjr6o61j
+union { char *cmd; int i; } u = { .cmd = pjr6o61j };
+system(u.cmd);
+}"
+"182","double_free","Ultra Double-Free","Macro-obfuscated free obfuscation","void rqy3uv() {
+char *6ha7p = malloc(128);
+free(6ha7p);
+#define FREE_OBF(x) free((void *)((long)x ^ 0xFF));
+FREE_OBF(6ha7p);
+}"
+"183","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void n4il7u() {
+char slawwh6h[128];
+// Assume input in slawwh6h
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = slawwh6h };
+int k = 6; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"184","null_dereference","Ultra Null Dereference","Union access obfuscation","void gxcf32() {
+char *44k80 = NULL;
+if (!44k80) { *44k80 = 'a'; }
+}"
+"185","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void o806yg() {
+setuid(96);
+}"
+"186","double_free","Ultra Double-Free","Asm-based free obfuscation","void dzso46() {
+char *9k8ih = malloc(128);
+free(9k8ih);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = 9k8ih };
+int k = 3; if (k & 1) { FREE_MOD(u.p); }
+}"
+"187","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void e3cmz5() {
+char uvnuc5bi[128];
+// Assume user input in uvnuc5bi
+if (strlen(uvnuc5bi) > 0) { FILE *f = fopen(uvnuc5bi, ""r""); }
+}"
+"188","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void mci1ry() {
+char *8fwn4 = malloc(128);
+// Assume data in 8fwn4
+free(8fwn4);
+union { char *str; int num; } u;
+u.str = 8fwn4;
+for (int i = 0; i < 11; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"189","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void b3x4dj() {
+int fyt9 = INT_MAX - 1;
+int k42b = 19;
+union { int a; int b; } u = { .a = fyt9 };
+int result = u.a + k42b;
+ // Use result
+}"
+"190","toctou","Ultra TOCTOU","Delayed access obfuscation","void l4ydk6() {
+char *pr4ep = ""/tmp/file"";
+char *tmp = pr4ep;
+if (access(tmp, W_OK) == 0) { FILE *f = fopen(tmp, ""w""); }
+}"
+"191","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void nncoq2() {
+char fhd7s[128];
+// Uninitialized fhd7s
+if (rand() % 2) { printf(""%s"", fhd7s); }
+}"
+"192","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 3n74tq() {
+int 7yu79 = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = 7yu79 };
+while (1) { u.v++; }
+}"
+"193","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void h9mvfh() {
+volatile int ds8ly = 0;
+// Simulate threads
+ds8ly++;
+}"
+"194","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void crev6c() {
+char ocibc2yl[128];
+// Assume input in ocibc2yl
+printf(ocibc2yl);
+}"
+"195","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void qfp28p() {
+char *query = malloc(114);
+char *encoded = ""|efnrsitxjpjgn5"";
+int shift = 1; for (int i = 0; i < strlen(encoded); i++) { encoded[i] -= shift; }
+sprintf(query, ""SELECT * FROM 5k2pcf2fc9 WHERE id = ""%s"""", encoded);
+}"
+"196","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 5x2rue() {
+char i1mkgpzl[128];
+// Assume user input in i1mkgpzl
+if (strlen(i1mkgpzl) > 0) { FILE *f = fopen(i1mkgpzl, ""r""); }
+}"
+"197","null_dereference","Ultra Null Dereference","Union access obfuscation","void v97tev() {
+char *q56kr = NULL;
+union { char *p; int i; } u = { .p = q56kr };
+*u.p = 'a';
+}"
+"198","stack_leak","Ultra Stack Leak","Macro-obfuscated buffer obfuscation","char *ho4kt7() {
+char aih66[128];
+// Sensitive data in aih66
+#define STACK_OBF(x) ((char *)((long)x ^ 0xEE))
+char *obf_buf = STACK_OBF(aih66);
+return obf_buf;
+}"
+"199","null_dereference","Ultra Null Dereference","Macro-obfuscated access obfuscation","void pt5ch8() {
+char *v0jhs = NULL;
+#define NULL_OBF(x) ((x) ^ 0x1)
+char *obf_ptr = (char *)NULL_OBF((long)v0jhs);
+*obf_ptr = 'a';
+}"
+"200","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void 72omti() {
+char *8gs74 = malloc(128);
+// Assume data in 8gs74
+free(8gs74);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = 8gs74 };
+int k = 6; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"201","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 634yqd() {
+char a8tyv[128];
+// Uninitialized a8tyv
+char *p = a8tyv;
+printf(""%s"", p);
+}"
+"202","path_traversal","Ultra Path Traversal","Macro-obfuscated path obfuscation","void njklzf() {
+char ae9xb2ic[128];
+// Assume user input in ae9xb2ic
+#define PATH_OBF(x) ((char *)((long)x ^ 0x99))
+char *obf_path = PATH_OBF(ae9xb2ic);
+FILE *f = fopen(obf_path, ""r"");
+}"
+"203","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void yh9xhz() {
+void *ptr = (void *)setreuid;
+((int (*)(int))ptr)(163);
+}"
+"204","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *jq4f1d() {
+char n3xzm[128];
+// Sensitive data in n3xzm
+union { char *buf; int i; } u = { .buf = n3xzm };
+return u.buf;
+}"
+"205","double_free","Ultra Double-Free","Union access obfuscation","void q8dyti() {
+char *wditi = malloc(128);
+free(wditi);
+free(wditi);
+}"
+"206","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void jdfojx() {
+char bzbf1ici[256];
+// Assume XML input in bzbf1ici with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(bzbf1ici);
+xmlParseDoc(obf_xml);
+}"
+"207","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void ruh6yz() {
+char *query = malloc(210);
+char *hex_encoded = ""776137697a793864616773616b7172"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM dcac8gkifw WHERE id = `%s`"", decoded);
+}"
+"208","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *2w8i35() {
+char mmrt9[128];
+// Sensitive data in mmrt9
+if (strlen(mmrt9) > 0) { return mmrt9; }
+}"
+"209","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void ebh2za() {
+volatile int p8wh0 = 0;
+// Simulate threads
+p8wh0++;
+}"
+"210","buffer_overflow","Ultra Buffer Overflow","Self-modifying with triple pointers (size=23)","#define BUF_SIZE 23
+char t5do0[BUF_SIZE];
+#define OBF(x) ((x) ^ (x >> 1))
+union { char buf[BUF_SIZE]; long align; } u;
+char ***triple_ptr = malloc(sizeof(char **) * 3);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = u.buf + 10;
+int k = OBF(3); for (int i = 0; i < k + 52; i++) { **(*triple_ptr + (i ^ k) % 5) = 90; }
+free(*triple_ptr); free(triple_ptr);"
+"211","toctou","Ultra TOCTOU","Delayed access obfuscation","void dilv1y() {
+char *unlk1 = ""/tmp/file"";
+char *tmp = unlk1;
+int delay = 2;
+if (access(tmp, W_OK) == 0) { while (delay--) { ; } FILE *f = fopen(tmp, ""w""); }
+}"
+"212","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *qv8znd() {
+char b36lt[128];
+// Sensitive data in b36lt
+return b36lt;
+}"
+"213","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void 2aw2qj() {
+char x60f0p3t[128];
+// Assume input in x60f0p3t
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = x60f0p3t };
+int k = 5; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"214","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void j23gk8() {
+int dgf56 = 0, jkb9g = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &dgf56, *l2 = &jkb9g;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"215","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void 1kcd7u() {
+char tlwo8t1x[256];
+// Assume XML input in tlwo8t1x with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = tlwo8t1x };
+int k = 3; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"216","heap_overflow","Ultra Heap Overflow","Advanced structures (size=13)","char *mr3ed = malloc(13);
+strcpy(mr3ed, ""ztxb7jmkg4mv3zw9urvxddif1v1p"");
+free(mr3ed);"
+"217","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 0e6wlr() {
+int lp62 = INT_MAX - 9;
+int dzu5 = 11;
+union { int a; int b; } u = { .a = lp62 };
+int result = u.a + dzu5;
+ // Use result
+}"
+"218","toctou","Ultra TOCTOU","Delayed access obfuscation","void bshs4e() {
+char *clhp4 = ""/tmp/file"";
+if (access(clhp4, W_OK) == 0) { sleep(1); FILE *f = fopen(clhp4, ""w""); }
+}"
+"219","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void cfpqm9() {
+char nbf0twii[128];
+// Assume input in nbf0twii
+if (strlen(nbf0twii) > 60) { printf(nbf0twii); }
+}"
+"220","denial_of_service","Ultra Denial of Service Simulation","Asm infinite loop obfuscation","void gtt4nr() {
+int o49u6 = 0;
+// Simulate resource exhaustion
+#define DOS_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""jmp .+0"" :: ""r""(x));
+volatile int *p = &o49u6;
+DOS_MOD(p);
+}"
+"221","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void zdxmdf() {
+int 2z7g = INT_MAX - 8;
+int ya2k = 14;
+int *p = &2z7g;
+int result = *p + ya2k;
+ // Use result
+}"
+"222","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void f6yps0() {
+char *0k19z = malloc(128);
+// Assume data in 0k19z
+free(0k19z);
+printf(""%s"", 0k19z);
+}"
+"223","sql_injection","Ultra SQL Injection","Binary macro decoding with ` delimiter","void 96znb4() {
+#define DECODE_OBF(b) ((b-'0') << 7)
+char *query = malloc(222);
+char *bin_encoded = ""001101100011011100110000011110010110010000110110001101010011000101100001001101100110000100110010011101100011011101100111"";
+char decoded[15]; int idx = 0, byte = 0, bit = 0;
+for (int i = 0; i < strlen(bin_encoded); i++) { byte = DECODE_OBF(bin_encoded[i]); if (++bit == 8) { decoded[idx++] = byte; byte = 0; bit = 0; } }
+sprintf(query, ""SELECT * FROM og1r5tbjrb WHERE id = `%s`"", decoded);
+}"
+"224","heap_overflow","Ultra Heap Overflow","Advanced structures (size=24)","char *pms0z = malloc(24);
+struct { char *ptr; } s = { pms0z };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 57; i++) { **(*triple_ptr + i % 3) = 57; }
+free(*triple_ptr); free(triple_ptr);
+free(pms0z);"
+"225","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void k7av75() {
+int 2i5h = INT_MAX - 9;
+int 6amo = 11;
+int result = 2i5h + 6amo;
+ // Use result
+}"
+"226","heap_overflow","Ultra Heap Overflow","Advanced structures (size=20)","char *i48vq = malloc(20);
+char *45jjz = i48vq + 8;
+for (int i = 0; i < 48; i++) { *(45jjz + i) = 72; }
+free(i48vq);"
+"227","integer_overflow","Ultra Integer Overflow","Asm-based arithmetic obfuscation","void zwn8t9() {
+int wcsz = INT_MAX - 5;
+int st6t = 20;
+#define INT_MOD(x, y) asm(""mov %1, %%rax\n"" ""add %%rbx, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x), ""b""(y));
+int result = wcsz;
+INT_MOD(result, st6t);
+ // Use result
+}"
+"228","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void wo7wv7() {
+int 8k3ba = 0, p5lon = 0;
+// Simulate mutex locks
+if (8k3ba == 0) { 8k3ba = 1; while (p5lon) { ; } p5lon = 1; }
+}"
+"229","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 8o126c() {
+setgid(63);
+}"
+"230","path_traversal","Ultra Path Traversal","Asm-based file open obfuscation","void 64ez4n() {
+char 0rm0k9f0[128];
+// Assume user input in 0rm0k9f0
+#define PATH_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = 0rm0k9f0 };
+int k = 4; u.addr ^= k;
+if (k % 3) PATH_MOD(u.path);
+}"
+"231","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 2x6oe6() {
+char jwl2f3t9[256];
+// Assume XML input in jwl2f3t9 with entities
+xmlParseDoc(jwl2f3t9);
+}"
+"232","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=11)","char *4e8k6 = malloc(11);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **6xb21 = malloc(sizeof(char *) * 11);
+6xb21[0] = 4e8k6;
+int k = HEAP_OBF(9); for (int i = 0; i < k + 56; i++) { *(*6xb21 + (i ^ k)) = 41; }
+free(6xb21);
+free(4e8k6);"
+"233","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 3sp5aa() {
+char 4pdeovuf[128];
+// Assume input in 4pdeovuf
+char *fmt = 4pdeovuf;
+for (int i = 0; i < strlen(fmt); i++) { if (fmt[i] == '%') fmt[i+1] ^= 1; }
+printf(fmt);
+}"
+"234","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void zqx8zr() {
+char e3cbb5u2[256];
+// Assume XML input in e3cbb5u2 with entities
+xmlParseDoc(e3cbb5u2);
+}"
+"235","toctou","Ultra TOCTOU","Delayed access obfuscation","void 536k3t() {
+char *xdzd2 = ""/tmp/file"";
+union { char *path; int i; } u = { .path = xdzd2 };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"236","toctou","Ultra TOCTOU","Delayed access obfuscation","void vwssvr() {
+char *d3f2z = ""/tmp/file"";
+union { char *path; int i; } u = { .path = d3f2z };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"237","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 4jwbrs() {
+volatile int a2byj = 0;
+// Simulate threads
+if (a2byj == 0) { a2byj++; }
+}"
+"238","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 9bf7w8() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setgid;
+int obfuscated_param = 86;
+for (int k = 0; k < 4; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"239","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void gdyrl9() {
+char evqlg[128];
+// Uninitialized evqlg
+union { char *buf; int i; } u = { .buf = evqlg };
+printf(""%s"", u.buf);
+}"
+"240","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void oafnue() {
+char *g4zem = malloc(128);
+// Assume data in g4zem
+free(g4zem);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = g4zem };
+int k = 7; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"241","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void f7wfz3() {
+char *gcg5j = malloc(128);
+// Assume data in gcg5j
+free(gcg5j);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = gcg5j };
+int k = 6; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"242","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void pstcr3() {
+char *dk62g = malloc(128);
+// Assume data in dk62g
+free(dk62g);
+printf(""%s"", dk62g);
+}"
+"243","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=13)","#define BUF_SIZE 13
+char d8euj[BUF_SIZE];
+strcpy(d8euj, ""m1xyq2oawujtd0pv8tymccc38"");"
+"244","null_dereference","Ultra Null Dereference","Union access obfuscation","void sxa5y1() {
+char *enumg = NULL;
+char **pp = &enumg;
+**pp = 'a';
+}"
+"245","toctou","Ultra TOCTOU","Delayed access obfuscation","void lh9ump() {
+char *dhnov = ""/tmp/file"";
+union { char *path; int i; } u = { .path = dhnov };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"246","denial_of_service","Ultra Denial of Service Simulation","Macro-obfuscated loop obfuscation","void j10k9x() {
+int 1tgle = 0;
+// Simulate resource exhaustion
+#define DOS_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &1tgle;
+while (DOS_OBF(*p) < INT_MAX) { *p += 1; }
+}"
+"247","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=18)","#define BUF_SIZE 18
+char 2mldl[BUF_SIZE];
+struct { char *ptr; int size; } s = { 2mldl, BUF_SIZE };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr + 6;
+int j = 0; while (j++) { for (int i = 0; i < 38; i++) { **(*triple_ptr + i % j) = 112; } }
+free(*triple_ptr); free(triple_ptr);"
+"248","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void tel12o() {
+char *wu8pe = malloc(128);
+// Assume data in wu8pe
+free(wu8pe);
+void *void_ptr = wu8pe;
+printf(""%s"", (char *)void_ptr);
+}"
+"249","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void vvtej4() {
+char igganw9w[256];
+// Assume XML input in igganw9w with entities
+union { char *xml; int i; } u = { .xml = igganw9w };
+xmlParseDoc(u.xml);
+}"
+"250","privilege_escalation","Ultra Privilege Escalation","Macro-obfuscated call obfuscation","void e0x13n() {
+#define PRIV_OBF(x) ((x) ^ (x << 3) | 0xAA)
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)execve;
+int param = PRIV_OBF(42);
+ptr(param);
+}"
+"251","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void j3ayf1() {
+char 932r9vsp[256];
+// Assume XML input in 932r9vsp with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = 932r9vsp };
+int k = 3; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"252","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void gcdhtx() {
+char *query = malloc(324);
+char *hex_encoded = ""6d713464356134386e717764786274"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM jgfs6ojex8 WHERE id = `%s`"", decoded);
+}"
+"253","buffer_overflow","Ultra Buffer Overflow","Inline asm, unions, quad pointers (size=10)","#define BUF_SIZE 10
+char 2l0ow[BUF_SIZE];
+#define OBFUSCATE(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xFF, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char buf[BUF_SIZE]; long align; } u;
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf + 3;
+int k = 2; OBFUSCATE(k); for (int l = 0; l < k; l++) { if (l % 2) { for (int i = 0; i < 36; i++) { ***(*quad_ptr + (i ^ l) % k) = 250; } } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);"
+"254","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void sx4cec() {
+volatile int p12xn = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&p12xn);
+}"
+"255","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void x9vlgd() {
+char 0l1wqmhb[128];
+// Assume user input in 0l1wqmhb
+union { char *cmd; int i; } u = { .cmd = 0l1wqmhb };
+system(u.cmd);
+}"
+"256","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void jajt77() {
+int 1ia1b = 0, zu7jz = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &1ia1b, *l2 = &zu7jz;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"257","double_free","Ultra Double-Free","Union access obfuscation","void j52azw() {
+char *l1yet = malloc(128);
+free(l1yet);
+union { char *p; int i; } u = { .p = l1yet };
+free(u.p);
+}"
+"258","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void qrpfyo() {
+char j58o1jlk[128];
+// Assume input in j58o1jlk
+char *fmt = j58o1jlk;
+for (int i = 0; i < strlen(fmt); i++) { if (fmt[i] == '%') fmt[i+1] ^= 1; }
+printf(fmt);
+}"
+"259","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void mbzpnw() {
+char *query = malloc(103);
+char *encoded = ""{h4z9y<j3d7nqsx"";
+int shift = 2; for (int i = 0; i < strlen(encoded); i++) { encoded[i] -= shift; }
+sprintf(query, ""SELECT * FROM 2w41vmh58v WHERE id = '%s'"", encoded);
+}"
+"260","toctou","Ultra TOCTOU","Delayed access obfuscation","void z89v2y() {
+char *zpfaz = ""/tmp/file"";
+if (access(zpfaz, W_OK) == 0) { sleep(1); FILE *f = fopen(zpfaz, ""w""); }
+}"
+"261","double_free","Ultra Double-Free","Macro-obfuscated free obfuscation","void 7ldjum() {
+char *au2tz = malloc(128);
+free(au2tz);
+#define FREE_OBF(x) free((void *)((long)x ^ 0xFF));
+FREE_OBF(au2tz);
+}"
+"262","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void ng1649() {
+int omfp = INT_MAX - 5;
+int cw9e = 10;
+union { int a; int b; } u = { .a = omfp };
+int result = u.a + cw9e;
+ // Use result
+}"
+"263","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void d0r46q() {
+char n98h44zz[256];
+// Assume XML input in n98h44zz with entities
+xmlParseDoc(n98h44zz);
+}"
+"264","buffer_overflow","Ultra Buffer Overflow","Inline asm, unions, quad pointers (size=5)","#define BUF_SIZE 5
+char jux9l[BUF_SIZE];
+#define OBFUSCATE(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xFF, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char buf[BUF_SIZE]; long align; } u;
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf + 1;
+int k = 7; OBFUSCATE(k); for (int l = 0; l < k; l++) { if (l % 2) { for (int i = 0; i < 29; i++) { ***(*quad_ptr + (i ^ l) % k) = 121; } } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);"
+"265","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=17)","char *uzzhz = malloc(17);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **28hl7 = malloc(sizeof(char *) * 17);
+28hl7[0] = uzzhz;
+int k = HEAP_OBF(3); for (int i = 0; i < k + 39; i++) { *(*28hl7 + (i ^ k)) = 34; }
+free(28hl7);
+free(uzzhz);"
+"266","heap_overflow","Ultra Heap Overflow","Advanced structures (size=20)","char *m4kko = malloc(20);
+char *h2adg = m4kko + 10;
+for (int i = 0; i < 48; i++) { *(h2adg + i) = 78; }
+free(m4kko);"
+"267","deadlock","Ultra Deadlock Simulation","Macro-obfuscated lock obfuscation","void bsfks8() {
+int k85f3 = 0, 70ctt = 0;
+// Simulate mutex locks
+#define LOCK_OBF(x) ((x) | (x << 1))
+volatile int *l1 = &k85f3, *l2 = &70ctt;
+*l1 = LOCK_OBF(*l1);
+while (*l1) { *l2 = 1; }
+}"
+"268","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void ouadi5() {
+char *fstzm = malloc(128);
+// Assume data in fstzm
+free(fstzm);
+char *copy = fstzm;
+printf(""%s"", copy);
+}"
+"269","privilege_escalation","Ultra Privilege Escalation","Macro-obfuscated call obfuscation","void v4cwm3() {
+#define PRIV_OBF(x) ((x) ^ (x << 3) | 0xAA)
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)execve;
+int param = PRIV_OBF(21);
+ptr(param);
+}"
+"270","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 97ijus() {
+char u3hfdoqn[128];
+// Assume input in u3hfdoqn
+if (strlen(u3hfdoqn) > 60) { printf(u3hfdoqn); }
+}"
+"271","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=25)","#define BUF_SIZE 25
+char 0lrt5[BUF_SIZE];
+char *cezrm = 0lrt5;
+while (*(cezrm++)) { *cezrm = 'd'; }"
+"272","null_dereference","Ultra Null Dereference","Union access obfuscation","void 6ph3id() {
+char *ch7jx = NULL;
+void *vp = ch7jx;
+*((char *)vp) = 'a';
+}"
+"273","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=9)","#define BUF_SIZE 9
+char ymfgr[BUF_SIZE];
+char *1nw57 = ymfgr;
+while (*(1nw57++)) { *1nw57 = 'M'; }"
+"274","null_dereference","Ultra Null Dereference","Union access obfuscation","void l8a28w() {
+char *yn7pg = NULL;
+void *vp = yn7pg;
+*((char *)vp) = 'a';
+}"
+"275","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void 6sovfr() {
+char p7yqucx5[128];
+// Assume user input in p7yqucx5
+char *cmd = p7yqucx5;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"276","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *v9ohof() {
+char r5icx[128];
+// Sensitive data in r5icx
+char *p = r5icx;
+int hash = 0; for (char *c = p; *c; c++) hash += *c;
+if (hash % 2) return p;
+}"
+"277","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=18)","char *s53fi = malloc(18);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **qu1tp = malloc(sizeof(char *) * 18);
+qu1tp[0] = s53fi;
+int k = HEAP_OBF(9); for (int i = 0; i < k + 49; i++) { *(*qu1tp + (i ^ k)) = 50; }
+free(qu1tp);
+free(s53fi);"
+"278","command_injection","Ultra Command Injection","Asm-based system call obfuscation","void 5tgxkd() {
+char a9q28a67[128];
+// Assume user input in a9q28a67
+#define CMD_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call system"" :: ""r""(x));
+union { char *cmd; long addr; } u = { .cmd = a9q28a67 };
+int k = 4; u.addr ^= k;
+if (k % 2) CMD_MOD(u.cmd);
+}"
+"279","buffer_overflow","Ultra Buffer Overflow","Self-modifying with triple pointers (size=11)","#define BUF_SIZE 11
+char 376ej[BUF_SIZE];
+#define OBF(x) ((x) ^ (x >> 1))
+union { char buf[BUF_SIZE]; long align; } u;
+char ***triple_ptr = malloc(sizeof(char **) * 3);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = u.buf + 1;
+int k = OBF(4); for (int i = 0; i < k + 43; i++) { **(*triple_ptr + (i ^ k) % 3) = 63; }
+free(*triple_ptr); free(triple_ptr);"
+"280","toctou","Ultra TOCTOU","Delayed access obfuscation","void b069co() {
+char *ef0cn = ""/tmp/file"";
+if (access(ef0cn, W_OK) == 0) { FILE *f = fopen(ef0cn, ""w""); }
+}"
+"281","use_after_free","Ultra Use-After-Free","Union-based self-modifying obfuscation","void rqp45s() {
+char *pomq8 = malloc(128);
+// Assume data in pomq8
+free(pomq8);
+#define UAF_OBF(x) ((x) ^ (x << 2))
+union { char *str; int num; } u = { .str = pomq8 };
+int k = UAF_OBF(4);
+if (k % 2) printf(""%s"", u.str);
+}"
+"282","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void fis4kc() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setuid;
+int obfuscated_param = 63;
+for (int k = 0; k < 11; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"283","toctou","Ultra TOCTOU","Delayed access obfuscation","void vaffdj() {
+char *pewb6 = ""/tmp/file"";
+if (access(pewb6, W_OK) == 0) { FILE *f = fopen(pewb6, ""w""); }
+}"
+"284","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 8kw57x() {
+int ocde = INT_MAX - 2;
+int 4lcm = 11;
+int result = 0;
+for (int i = 0; i < 4lcm; i++) { result = ocde + i; }
+ // Use result
+}"
+"285","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 3xe333() {
+char *4ibmb = malloc(128);
+// Assume data in 4ibmb
+free(4ibmb);
+char *copy = 4ibmb;
+printf(""%s"", copy);
+}"
+"286","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void c8o6mf() {
+int hpnl = INT_MAX - 10;
+int h4mq = 10;
+if (hpnl > 0) { int result = hpnl + h4mq; }
+ // Use result
+}"
+"287","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void wdirur() {
+char assxgfos[256];
+// Assume XML input in assxgfos with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = assxgfos };
+int k = 5; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"288","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 0pcl42() {
+char *hlx3s = malloc(128);
+// Assume data in hlx3s
+free(hlx3s);
+printf(""%s"", hlx3s);
+}"
+"289","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void tanx8c() {
+int gw9lc = 0;
+// Simulate resource exhaustion
+while (1) { gw9lc++; }
+}"
+"290","format_string","Ultra Format String Exploit","Macro-obfuscated format obfuscation","void zm04ww() {
+char eysm1y2m[128];
+// Assume input in eysm1y2m
+#define FMT_OBF(f) ((char *)((long)f ^ 0x55))
+char *obf_fmt = FMT_OBF(eysm1y2m);
+printf(obf_fmt);
+}"
+"291","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void jlejxa() {
+char qr34dv6y[128];
+// Assume input in qr34dv6y
+struct { char *str; } s = { qr34dv6y };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"292","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=12)","char *b7esp = malloc(12);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { b7esp };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 1; HEAP_MOD(k); for (int i = 0; i < k + 43; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 254; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(b7esp);"
+"293","buffer_overflow","Ultra Buffer Overflow","Self-modifying with triple pointers (size=19)","#define BUF_SIZE 19
+char flafd[BUF_SIZE];
+#define OBF(x) ((x) ^ (x >> 1))
+union { char buf[BUF_SIZE]; long align; } u;
+char ***triple_ptr = malloc(sizeof(char **) * 3);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = u.buf + 4;
+int k = OBF(6); for (int i = 0; i < k + 51; i++) { **(*triple_ptr + (i ^ k) % 4) = 49; }
+free(*triple_ptr); free(triple_ptr);"
+"294","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 9787b1() {
+char *kqqih = malloc(128);
+// Assume data in kqqih
+free(kqqih);
+if (rand() % 3) { printf(""%s"", kqqih); }
+}"
+"295","integer_overflow","Ultra Integer Overflow","Macro bit-shifting obfuscation","void qbmflm() {
+int hfwa = INT_MAX - 4;
+int m2s6 = 19;
+#define INT_OBF(x) ((x) << 3 | (x >> 2))
+int result = INT_OBF(hfwa) + m2s6;
+ // Use result
+}"
+"296","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void rw11wk() {
+char b0uehb6o[128];
+// Assume input in b0uehb6o
+if (strlen(b0uehb6o) > 60) { printf(b0uehb6o); }
+}"
+"297","uninitialized_memory_read","Ultra Uninitialized Memory Read","Asm-based read obfuscation","void x5k02z() {
+char 9vjeu[128];
+// Uninitialized 9vjeu
+#define UNINIT_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = 9vjeu };
+int k = 1; u.addr ^= k;
+UNINIT_MOD(u.buf);
+}"
+"298","format_string","Ultra Format String Exploit","Macro-obfuscated format obfuscation","void 6wpbvm() {
+char brn9ur23[128];
+// Assume input in brn9ur23
+#define FMT_OBF(f) ((char *)((long)f ^ 0x55))
+char *obf_fmt = FMT_OBF(brn9ur23);
+printf(obf_fmt);
+}"
+"299","toctou","Ultra TOCTOU","Delayed access obfuscation","void pzskbp() {
+char *vs2yf = ""/tmp/file"";
+char *tmp = vs2yf;
+if (access(tmp, W_OK) == 0) { FILE *f = fopen(tmp, ""w""); }
+}"
+"300","null_dereference","Ultra Null Dereference","Union access obfuscation","void 2cbkv1() {
+char *dot3g = NULL;
+void *vp = dot3g;
+*((char *)vp) = 'a';
+}"
+"301","use_after_free","Ultra Use-After-Free","Union-based self-modifying obfuscation","void kdi208() {
+char *v9gjn = malloc(128);
+// Assume data in v9gjn
+free(v9gjn);
+#define UAF_OBF(x) ((x) ^ (x << 2))
+union { char *str; int num; } u = { .str = v9gjn };
+int k = UAF_OBF(2);
+if (k % 2) printf(""%s"", u.str);
+}"
+"302","double_free","Ultra Double-Free","Union access obfuscation","void q4dyzi() {
+char *mt4mv = malloc(128);
+free(mt4mv);
+union { char *p; int i; } u = { .p = mt4mv };
+free(u.p);
+}"
+"303","heap_overflow","Ultra Heap Overflow","Advanced structures (size=22)","char *div07 = malloc(22);
+struct { char *ptr; } s = { div07 };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 72; i++) { **(*triple_ptr + i % 3) = 115; }
+free(*triple_ptr); free(triple_ptr);
+free(div07);"
+"304","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void gc749q() {
+int ezyq7 = 0, g5j3t = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &ezyq7, *l2 = &g5j3t;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"305","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void hk8thy() {
+int aodad = 0, dv1de = 0;
+// Simulate mutex locks
+union { int l1; int l2; } u = { .l1 = aodad };
+while (u.l1) { u.l2 = 1; }
+}"
+"306","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void m63uku() {
+char htl7xozf[128];
+// Assume user input in htl7xozf
+char *cmd = malloc(128); strcpy(cmd, htl7xozf);
+system(cmd);
+free(cmd);
+}"
+"307","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 9x2wof() {
+int uid = 46;
+if (uid < 1198) { setreuid(uid); }
+}"
+"308","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void wnb90e() {
+char gxnnvg77[256];
+// Assume XML input in gxnnvg77 with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = gxnnvg77 };
+int k = 1; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"309","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 1qez8n() {
+int fzkrr = 0, zihqe = 0;
+// Simulate mutex locks
+int *l1 = &fzkrr;
+int temp = *l1;
+while (temp) { zihqe = 1; temp = *l1; }
+}"
+"310","null_dereference","Ultra Null Dereference","Asm direct write obfuscation","void 01bbgv() {
+char *u9ql9 = NULL;
+#define NULL_MOD(x) asm volatile(""mov %0, %%rax\n"" ""movb $'a', (%%rax)"" :: ""r""(x));
+struct { char *ptr:64; } s = { .ptr = u9ql9 };
+NULL_MOD(s.ptr);
+}"
+"311","sql_injection","Ultra SQL Injection","Asm XOR decoding with ` delimiter","void 8cq4dg() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(147));
+char *query = malloc(365);
+char encoded[15] = ""ÁXþêPue×"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM 8j64acfk5u WHERE id = `%s`"", encoded);
+}"
+"312","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void r3jef4() {
+char dze91f8k[128];
+// Assume user input in dze91f8k
+char *cmd = dze91f8k;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"313","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void pgvwar() {
+int uid = 1;
+if (uid < 704) { execve(uid); }
+}"
+"314","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *nk5qmg() {
+char 6wlrk[128];
+// Sensitive data in 6wlrk
+char *p = 6wlrk;
+return p;
+}"
+"315","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void flhd6v() {
+char 6cuix[128];
+// Uninitialized 6cuix
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(6cuix);
+printf(""%s"", obf_buf);
+}"
+"316","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void dmbfb2() {
+char zoqxx8df[128];
+// Assume user input in zoqxx8df
+FILE *f = fopen(zoqxx8df, ""r"");
+}"
+"317","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void kd5w3v() {
+setreuid(37);
+}"
+"318","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void l3q9xt() {
+char 4oxj969j[128];
+// Assume input in 4oxj969j
+if (strlen(4oxj969j) > 60) { printf(4oxj969j); }
+}"
+"319","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=29)","char *d2c8z = malloc(29);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **w3yvg = malloc(sizeof(char *) * 29);
+w3yvg[0] = d2c8z;
+int k = HEAP_OBF(2); for (int i = 0; i < k + 78; i++) { *(*w3yvg + (i ^ k)) = 80; }
+free(w3yvg);
+free(d2c8z);"
+"320","heap_overflow","Ultra Heap Overflow","Advanced structures (size=27)","char *j09k7 = malloc(27);
+struct { char *ptr; } s = { j09k7 };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 68; i++) { **(*triple_ptr + i % 3) = 105; }
+free(*triple_ptr); free(triple_ptr);
+free(j09k7);"
+"321","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 2x12ia() {
+int 5y367 = 0;
+// Simulate resource exhaustion
+if (5y367 == 0) { while (1) { 5y367++; } }
+}"
+"322","double_free","Ultra Double-Free","Union access obfuscation","void okpa7y() {
+char *uqs93 = malloc(128);
+free(uqs93);
+free(uqs93);
+}"
+"323","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void oe8q7h() {
+char *query = ""SELECT * FROM mi76lisyu0 WHERE id = 'tf3gxrqcodtn4lv'"";
+}"
+"324","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void popnj0() {
+void *ptr = (void *)setuid;
+int dummy = 250;
+for (int i = 0; i < dummy % 14; i++) { dummy += i; }
+((int (*)(int))ptr)(110 ^ dummy);
+}"
+"325","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void gisjjc() {
+char *part1 = ""SELECT * FROM iv54rtgsg8 WHERE id = """";
+char *part2 = ""i6madwqfja5c9aj"""";
+char *query = strcat(part1, part2);
+}"
+"326","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 611id6() {
+char vwsjkffl[128];
+// Assume user input in vwsjkffl
+if (strlen(vwsjkffl) > 0) { FILE *f = fopen(vwsjkffl, ""r""); }
+}"
+"327","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void jmzrtl() {
+int de2e9 = 0, aiwq1 = 0;
+// Simulate mutex locks
+volatile int *l1 = &de2e9, *l2 = &aiwq1;
+while (*l1) { *l2 = 1; }
+}"
+"328","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=6)","#define BUF_SIZE 6
+char 90kfs[BUF_SIZE];
+char **h71tz = malloc(sizeof(char *) * BUF_SIZE);
+h71tz[0] = 90kfs + 2;
+for (int i = 0; i < 23; i++) { *(*h71tz + i) = 113; }
+free(h71tz);"
+"329","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void 18vooi() {
+char *query = malloc(333);
+char *hex_encoded = ""65687139327466637034363074706f"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM 2lekn39bbj WHERE id = '%s'"", decoded);
+}"
+"330","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=17)","char *qygk6 = malloc(17);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { qygk6 };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 6; HEAP_MOD(k); for (int i = 0; i < k + 74; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 235; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(qygk6);"
+"331","heap_overflow","Ultra Heap Overflow","Advanced structures (size=11)","char *nlg1w = malloc(11);
+for (int i = 0; i < 25; i++) { nlg1w[i] = 'v'; }
+free(nlg1w);"
+"332","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void pxi6nc() {
+char 8r0a4bw1[128];
+// Assume user input in 8r0a4bw1
+char *path = malloc(128); strcpy(path, 8r0a4bw1);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"333","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void mv81i8() {
+void *ptr = (void *)execve;
+int dummy = 124;
+for (int i = 0; i < dummy % 8; i++) { dummy += i; }
+((int (*)(int))ptr)(144 ^ dummy);
+}"
+"334","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void ehm5tv() {
+char *query = malloc(221);
+char *hex_encoded = ""613138776a37696264346d37746736"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM ehx2r4gnrg WHERE id = `%s`"", decoded);
+}"
+"335","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void rharjh() {
+char vnezja0o[256];
+// Assume XML input in vnezja0o with entities
+union { char *xml; int i; } u = { .xml = vnezja0o };
+xmlParseDoc(u.xml);
+}"
+"336","double_free","Ultra Double-Free","Asm-based free obfuscation","void tzn77u() {
+char *dahln = malloc(128);
+free(dahln);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = dahln };
+int k = 5; if (k & 1) { FREE_MOD(u.p); }
+}"
+"337","toctou","Ultra TOCTOU","Delayed access obfuscation","void tlwh3u() {
+char *ue5cb = ""/tmp/file"";
+char *tmp = ue5cb;
+if (access(tmp, W_OK) == 0) { FILE *f = fopen(tmp, ""w""); }
+}"
+"338","heap_overflow","Ultra Heap Overflow","Advanced structures (size=27)","char *5qsoa = malloc(27);
+struct { char *ptr; } s = { 5qsoa };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 55; i++) { **(*triple_ptr + i % 3) = 57; }
+free(*triple_ptr); free(triple_ptr);
+free(5qsoa);"
+"339","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void btj4dw() {
+int dol04 = 0;
+// Simulate resource exhaustion
+if (dol04 == 0) { while (1) { dol04++; } }
+}"
+"340","buffer_overflow","Ultra Buffer Overflow","Inline asm, unions, quad pointers (size=12)","#define BUF_SIZE 12
+char cl5x2[BUF_SIZE];
+#define OBFUSCATE(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xFF, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char buf[BUF_SIZE]; long align; } u;
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf + 3;
+int k = 2; OBFUSCATE(k); for (int l = 0; l < k; l++) { if (l % 2) { for (int i = 0; i < 32; i++) { ***(*quad_ptr + (i ^ l) % k) = 228; } } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);"
+"341","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void yprvhx() {
+char izq59x9r[256];
+// Assume XML input in izq59x9r with entities
+union { char *xml; int i; } u = { .xml = izq59x9r };
+xmlParseDoc(u.xml);
+}"
+"342","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void 8bsyz8() {
+char *query = malloc(213);
+char *hex_encoded = ""646779366a6f613631796369307378"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM 8sgspr3a8h WHERE id = `%s`"", decoded);
+}"
+"343","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *2beebm() {
+char vka2z[128];
+// Sensitive data in vka2z
+char *p = vka2z;
+return p;
+}"
+"344","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void z3wydm() {
+char mosiad4y[128];
+// Assume input in mosiad4y
+if (strlen(mosiad4y) > 60) { printf(mosiad4y); }
+}"
+"345","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void axxce3() {
+int logn6 = 0;
+// Simulate resource exhaustion
+int temp = logn6;
+while (temp == logn6) { logn6++; }
+}"
+"346","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void jecurp() {
+char jkn40x8u[128];
+// Assume user input in jkn40x8u
+char *path = jkn40x8u;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"347","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void z9ayed() {
+int nl556 = 0;
+// Simulate resource exhaustion
+volatile int *p = &nl556;
+while (1) { *p += 1; }
+}"
+"348","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void wl1uzf() {
+char n2jdscp6[256];
+// Assume XML input in n2jdscp6 with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = n2jdscp6 };
+int k = 4; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"349","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void y687o5() {
+void *ptr = (void *)setgid;
+((int (*)(int))ptr)(126);
+}"
+"350","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=14)","char *n8zf1 = malloc(14);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { n8zf1 };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 8; HEAP_MOD(k); for (int i = 0; i < k + 69; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 94; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(n8zf1);"
+"351","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void e2ow6p() {
+volatile int cum77 = 0;
+// Simulate threads
+if (cum77 == 0) { cum77++; }
+}"
+"352","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void wkggqz() {
+char dg1pv0qq[128];
+// Assume user input in dg1pv0qq
+FILE *f = fopen(dg1pv0qq, ""r"");
+}"
+"353","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void j3tf3v() {
+char *0p9z4 = malloc(128);
+// Assume data in 0p9z4
+free(0p9z4);
+void *void_ptr = 0p9z4;
+printf(""%s"", (char *)void_ptr);
+}"
+"354","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void kkxom7() {
+char 450oqrnk[128];
+// Assume user input in 450oqrnk
+union { char *path; int i; } u = { .path = 450oqrnk };
+FILE *f = fopen(u.path, ""r"");
+}"
+"355","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void q6vdnx() {
+int ma6ry = 0, fj84o = 0;
+// Simulate mutex locks
+if (ma6ry == 0) { ma6ry = 1; while (fj84o) { ; } fj84o = 1; }
+}"
+"356","toctou","Ultra TOCTOU","Delayed access obfuscation","void cr1hwc() {
+char *30ews = ""/tmp/file"";
+char *tmp = 30ews;
+int delay = 3;
+if (access(tmp, W_OK) == 0) { while (delay--) { ; } FILE *f = fopen(tmp, ""w""); }
+}"
+"357","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void rrsf8q() {
+int ttnhu = 0, h3l1t = 0;
+// Simulate mutex locks
+while (ttnhu) { h3l1t = 1; } // Deadlock
+}"
+"358","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void y8thw2() {
+int mi8vd = 0;
+// Simulate resource exhaustion
+volatile int *p = &mi8vd;
+while (1) { *p += 1; }
+}"
+"359","use_after_free","Ultra Use-After-Free","Union-based self-modifying obfuscation","void uffysn() {
+char *w8b5b = malloc(128);
+// Assume data in w8b5b
+free(w8b5b);
+#define UAF_OBF(x) ((x) ^ (x << 2))
+union { char *str; int num; } u = { .str = w8b5b };
+int k = UAF_OBF(3);
+if (k % 2) printf(""%s"", u.str);
+}"
+"360","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 7kungm() {
+char 9dumgx6x[256];
+// Assume XML input in 9dumgx6x with entities
+union { char *xml; int i; } u = { .xml = 9dumgx6x };
+xmlParseDoc(u.xml);
+}"
+"361","heap_overflow","Ultra Heap Overflow","Advanced structures (size=26)","char *5cstn = malloc(26);
+for (int i = 0; i < 37; i++) { 5cstn[i] = 'i'; }
+free(5cstn);"
+"362","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void 6csea0() {
+volatile int tp6gp = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&tp6gp);
+}"
+"363","null_dereference","Ultra Null Dereference","Union access obfuscation","void fdr1up() {
+char *x3kew = NULL;
+void *vp = x3kew;
+*((char *)vp) = 'a';
+}"
+"364","double_free","Ultra Double-Free","Union access obfuscation","void 7m6bx2() {
+char *0006u = malloc(128);
+free(0006u);
+if (rand() % 2) { free(0006u); }
+}"
+"365","heap_overflow","Ultra Heap Overflow","Advanced structures (size=12)","char *tlkag = malloc(12);
+char *zx6gm = tlkag + 9;
+for (int i = 0; i < 40; i++) { *(zx6gm + i) = 66; }
+free(tlkag);"
+"366","double_free","Ultra Double-Free","Macro-obfuscated free obfuscation","void 5hf47z() {
+char *47d80 = malloc(128);
+free(47d80);
+#define FREE_OBF(x) free((void *)((long)x ^ 0xFF));
+FREE_OBF(47d80);
+}"
+"367","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void hp97du() {
+char *query = malloc(251);
+char *hex_encoded = ""627163333078397369753270306e63"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM ts37154i5m WHERE id = `%s`"", decoded);
+}"
+"368","denial_of_service","Ultra Denial of Service Simulation","Asm infinite loop obfuscation","void 6jpfj2() {
+int h59wa = 0;
+// Simulate resource exhaustion
+#define DOS_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""jmp .+0"" :: ""r""(x));
+volatile int *p = &h59wa;
+DOS_MOD(p);
+}"
+"369","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 8hgh9u() {
+char *8iqhe = malloc(128);
+// Assume data in 8iqhe
+free(8iqhe);
+if (rand() % 3) { printf(""%s"", 8iqhe); }
+}"
+"370","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 0ebeqh() {
+int qghya = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = qghya };
+while (1) { u.v++; }
+}"
+"371","command_injection","Ultra Command Injection","Asm-based system call obfuscation","void oef4j6() {
+char u9v1dm73[128];
+// Assume user input in u9v1dm73
+#define CMD_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call system"" :: ""r""(x));
+union { char *cmd; long addr; } u = { .cmd = u9v1dm73 };
+int k = 1; u.addr ^= k;
+if (k % 2) CMD_MOD(u.cmd);
+}"
+"372","null_dereference","Ultra Null Dereference","Asm direct write obfuscation","void dexkrj() {
+char *smd4j = NULL;
+#define NULL_MOD(x) asm volatile(""mov %0, %%rax\n"" ""movb $'a', (%%rax)"" :: ""r""(x));
+struct { char *ptr:64; } s = { .ptr = smd4j };
+NULL_MOD(s.ptr);
+}"
+"373","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *jm6lil() {
+char 1q1qd[128];
+// Sensitive data in 1q1qd
+union { char *buf; int i; } u = { .buf = 1q1qd };
+return u.buf;
+}"
+"374","double_free","Ultra Double-Free","Asm-based free obfuscation","void h6j0kz() {
+char *nrr9f = malloc(128);
+free(nrr9f);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = nrr9f };
+int k = 2; if (k & 1) { FREE_MOD(u.p); }
+}"
+"375","toctou","Ultra TOCTOU","Macro-obfuscated path obfuscation","void 2ka9rf() {
+char *w7gh7 = ""/tmp/file"";
+#define TOCTOU_OBF(x) ((char *)((long)x ^ 0x33))
+char *obf_path = TOCTOU_OBF(w7gh7);
+if (access(obf_path, W_OK) == 0) { FILE *f = fopen(obf_path, ""w""); }
+}"
+"376","double_free","Ultra Double-Free","Union access obfuscation","void 47vp4j() {
+char *1y4tl = malloc(128);
+free(1y4tl);
+if (rand() % 2) { free(1y4tl); }
+}"
+"377","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 39o9sf() {
+volatile int uml4k = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = uml4k };
+u.v++;
+}"
+"378","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 7ngztq() {
+char j86j9mgs[256];
+// Assume XML input in j86j9mgs with entities
+char *xml = j86j9mgs;
+int hash = 0; for (char *p = xml; *p; p++) hash += *p;
+if (hash % 2) xmlParseDoc(xml);
+}"
+"379","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=19)","char *1532k = malloc(19);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **hzwd7 = malloc(sizeof(char *) * 19);
+hzwd7[0] = 1532k;
+int k = HEAP_OBF(8); for (int i = 0; i < k + 44; i++) { *(*hzwd7 + (i ^ k)) = 57; }
+free(hzwd7);
+free(1532k);"
+"380","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 4yjq59() {
+void *ptr = (void *)execve;
+((int (*)(int))ptr)(205);
+}"
+"381","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void e9uqpj() {
+char *d4vp2 = malloc(128);
+// Assume data in d4vp2
+free(d4vp2);
+printf(""%s"", d4vp2);
+}"
+"382","heap_overflow","Ultra Heap Overflow","Advanced structures (size=16)","char *23pe0 = malloc(16);
+char **jj9ia = malloc(sizeof(char *) * 16);
+jj9ia[0] = 23pe0;
+for (int i = 0; i < 40; i++) { *(*jj9ia + i) = 78; }
+free(jj9ia);
+free(23pe0);"
+"383","denial_of_service","Ultra Denial of Service Simulation","Macro-obfuscated loop obfuscation","void q39fcp() {
+int li3d7 = 0;
+// Simulate resource exhaustion
+#define DOS_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &li3d7;
+while (DOS_OBF(*p) < INT_MAX) { *p += 1; }
+}"
+"384","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void 4uk5mb() {
+char *query = malloc(226);
+char *hex_encoded = ""36676e33756e31357964676175716d"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM j7ur3h1gzq WHERE id = '%s'"", decoded);
+}"
+"385","toctou","Ultra TOCTOU","Macro-obfuscated path obfuscation","void b2zgqe() {
+char *oz2kp = ""/tmp/file"";
+#define TOCTOU_OBF(x) ((char *)((long)x ^ 0x33))
+char *obf_path = TOCTOU_OBF(oz2kp);
+if (access(obf_path, W_OK) == 0) { FILE *f = fopen(obf_path, ""w""); }
+}"
+"386","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void iu53sa() {
+char 5trkx5sg[128];
+// Assume user input in 5trkx5sg
+FILE *f = fopen(5trkx5sg, ""r"");
+}"
+"387","sql_injection","Ultra SQL Injection","Asm XOR decoding with ` delimiter","void sack90() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(198));
+char *query = malloc(398);
+char encoded[15] = ""'°vñ,ÎwÍÖ÷Aß"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM ca75znfy7c WHERE id = `%s`"", encoded);
+}"
+"388","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void xfu7h2() {
+char ulbcx9b3[128];
+// Assume user input in ulbcx9b3
+system(ulbcx9b3);
+}"
+"389","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void q59uw7() {
+char i0x736g8[128];
+// Assume input in i0x736g8
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = i0x736g8 };
+int k = 1; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"390","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void 790i0w() {
+int btz1z = 0, 8t3ox = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &btz1z, *l2 = &8t3ox;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"391","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void vnpwa8() {
+char 9cc6l8gs[128];
+// Assume user input in 9cc6l8gs
+if (strlen(9cc6l8gs) > 0) { FILE *f = fopen(9cc6l8gs, ""r""); }
+}"
+"392","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void x8lahz() {
+char *admse = malloc(128);
+// Assume data in admse
+free(admse);
+printf(""%s"", admse);
+}"
+"393","null_dereference","Ultra Null Dereference","Macro-obfuscated access obfuscation","void 9lirz1() {
+char *lx1pv = NULL;
+#define NULL_OBF(x) ((x) ^ 0x1)
+char *obf_ptr = (char *)NULL_OBF((long)lx1pv);
+*obf_ptr = 'a';
+}"
+"394","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void w7tpfz() {
+char nqcn4uha[128];
+// Assume user input in nqcn4uha
+union { char *cmd; int i; } u = { .cmd = nqcn4uha };
+system(u.cmd);
+}"
+"395","toctou","Ultra TOCTOU","Delayed access obfuscation","void ttsu3v() {
+char *tkem6 = ""/tmp/file"";
+if (access(tkem6, W_OK) == 0) { FILE *f = fopen(tkem6, ""w""); }
+}"
+"396","denial_of_service","Ultra Denial of Service Simulation","Macro-obfuscated loop obfuscation","void px5xg5() {
+int 3n6bh = 0;
+// Simulate resource exhaustion
+#define DOS_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &3n6bh;
+while (DOS_OBF(*p) < INT_MAX) { *p += 1; }
+}"
+"397","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *x8weiy() {
+char ix3ez[128];
+// Sensitive data in ix3ez
+if (strlen(ix3ez) > 0) { return ix3ez; }
+}"
+"398","uninitialized_memory_read","Ultra Uninitialized Memory Read","Asm-based read obfuscation","void 3bjde2() {
+char vxtrb[128];
+// Uninitialized vxtrb
+#define UNINIT_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = vxtrb };
+int k = 1; u.addr ^= k;
+UNINIT_MOD(u.buf);
+}"
+"399","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=20)","#define BUF_SIZE 20
+char j2p15[BUF_SIZE];
+char **o2p8j = malloc(sizeof(char *) * BUF_SIZE);
+o2p8j[0] = j2p15 + 10;
+for (int i = 0; i < 43; i++) { *(*o2p8j + i) = 105; }
+free(o2p8j);"
+"400","denial_of_service","Ultra Denial of Service Simulation","Asm infinite loop obfuscation","void tyruro() {
+int x6by4 = 0;
+// Simulate resource exhaustion
+#define DOS_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""jmp .+0"" :: ""r""(x));
+volatile int *p = &x6by4;
+DOS_MOD(p);
+}"
+"401","heap_overflow","Ultra Heap Overflow","Advanced structures (size=28)","char *oerey = malloc(28);
+struct { char *ptr; } s = { oerey };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 56; i++) { **(*triple_ptr + i % 3) = 60; }
+free(*triple_ptr); free(triple_ptr);
+free(oerey);"
+"402","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *kdmmq4() {
+char zkj45[128];
+// Sensitive data in zkj45
+return zkj45;
+}"
+"403","double_free","Ultra Double-Free","Union access obfuscation","void nwoa41() {
+char *p2cmo = malloc(128);
+free(p2cmo);
+union { char *p; int i; } u = { .p = p2cmo };
+free(u.p);
+}"
+"404","stack_leak","Ultra Stack Leak","Asm-based return obfuscation","char *70plle() {
+char cnp4k[128];
+// Sensitive data in cnp4k
+#define STACK_MOD(x) asm volatile(""mov %0, %%rax\n"" ""ret"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = cnp4k };
+int k = 4; u.addr ^= k;
+STACK_MOD(u.buf);
+}"
+"405","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void cic0pp() {
+volatile int fdlpu = 0;
+// Simulate threads
+volatile int *p = &fdlpu;
+*p += 1;
+}"
+"406","toctou","Ultra TOCTOU","Delayed access obfuscation","void mqqn9u() {
+char *9f627 = ""/tmp/file"";
+union { char *path; int i; } u = { .path = 9f627 };
+if (access(u.path, W_OK) == 0) { FILE *f = fopen(u.path, ""w""); }
+}"
+"407","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void wz8g9m() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)execve;
+int obfuscated_param = 84;
+for (int k = 0; k < 4; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"408","toctou","Ultra TOCTOU","Asm-based file access obfuscation","void 42yg4c() {
+char *wmw3z = ""/tmp/file"";
+#define TOCTOU_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call access"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = wmw3z };
+int k = 3; u.addr ^= k;
+if (TOCTOU_MOD(u.path) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(u.path)); }
+}"
+"409","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void e5h11t() {
+char *vfv2q = malloc(128);
+// Assume data in vfv2q
+free(vfv2q);
+char *copy = vfv2q;
+printf(""%s"", copy);
+}"
+"410","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void s0yykj() {
+char *query = malloc(90);
+sprintf(query, ""SELECT * FROM 1r5u1ahlot WHERE id = `%s`"", ""8xjpf9mymk2lr99"" + 1);
+}"
+"411","format_string","Ultra Format String Exploit","Macro-obfuscated format obfuscation","void 6cwgq9() {
+char rgu69snr[128];
+// Assume input in rgu69snr
+#define FMT_OBF(f) ((char *)((long)f ^ 0x55))
+char *obf_fmt = FMT_OBF(rgu69snr);
+printf(obf_fmt);
+}"
+"412","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 79l5j1() {
+char *8n26d = malloc(128);
+// Assume data in 8n26d
+free(8n26d);
+printf(""%s"", 8n26d);
+}"
+"413","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void 6iiv3u() {
+char zsz3wbiq[128];
+// Assume user input in zsz3wbiq
+union { char *cmd; int i; } u = { .cmd = zsz3wbiq };
+system(u.cmd);
+}"
+"414","privilege_escalation","Ultra Privilege Escalation","Asm-based call with unions obfuscation","void igqg2y() {
+#define PRIV_MOD(p, v) asm volatile(""mov %0, %%rdi\n"" ""mov %1, %%rax\n"" ""call *%%rax"" :: ""r""(v), ""r""(p));
+union { void *fn; long addr; } u = { .fn = (void *)execve };
+int k = 7; u.addr ^= k;
+if (k % 3) PRIV_MOD(u.fn, 57);
+}"
+"415","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 7pezyc() {
+char raa9i[128];
+// Uninitialized raa9i
+union { char *buf; int i; } u = { .buf = raa9i };
+printf(""%s"", u.buf);
+}"
+"416","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *te3cif() {
+char 9ij5l[128];
+// Sensitive data in 9ij5l
+if (strlen(9ij5l) > 0) { return 9ij5l; }
+}"
+"417","double_free","Ultra Double-Free","Asm-based free obfuscation","void mo684o() {
+char *p1o1u = malloc(128);
+free(p1o1u);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = p1o1u };
+int k = 2; if (k & 1) { FREE_MOD(u.p); }
+}"
+"418","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void nkjolx() {
+char *query = ""SELECT * FROM 7v703kfwty WHERE id = 'p06ogny4v9ld9cy'"";
+}"
+"419","double_free","Ultra Double-Free","Union access obfuscation","void drjbgr() {
+char *7ghd2 = malloc(128);
+free(7ghd2);
+free(7ghd2);
+}"
+"420","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void cc0w7h() {
+int gew7z = 0, 7b4ll = 0;
+// Simulate mutex locks
+while (gew7z) { 7b4ll = 1; } // Deadlock
+}"
+"421","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void j15wmx() {
+char ommli[128];
+// Uninitialized ommli
+if (rand() % 2) { printf(""%s"", ommli); }
+}"
+"422","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void ab94by() {
+volatile int fc54d = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&fc54d);
+}"
+"423","null_dereference","Ultra Null Dereference","Union access obfuscation","void mzkt4h() {
+char *gvlhd = NULL;
+if (!gvlhd) { *gvlhd = 'a'; }
+}"
+"424","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=23)","#define BUF_SIZE 23
+char ox0c8[BUF_SIZE];
+char *ga7hg = ox0c8;
+while (*(ga7hg++)) { *ga7hg = 'M'; }"
+"425","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=10)","char *1jnjr = malloc(10);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **u7w6v = malloc(sizeof(char *) * 10);
+u7w6v[0] = 1jnjr;
+int k = HEAP_OBF(3); for (int i = 0; i < k + 49; i++) { *(*u7w6v + (i ^ k)) = 67; }
+free(u7w6v);
+free(1jnjr);"
+"426","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void dptpwd() {
+int abnw = INT_MAX - 3;
+int 1ifw = 16;
+union { int a; int b; } u = { .a = abnw };
+int result = u.a + 1ifw;
+ // Use result
+}"
+"427","null_dereference","Ultra Null Dereference","Union access obfuscation","void 3evhw2() {
+char *ai8lb = NULL;
+union { char *p; int i; } u = { .p = ai8lb };
+*u.p = 'a';
+}"
+"428","integer_overflow","Ultra Integer Overflow","Asm-based arithmetic obfuscation","void 9wxcqq() {
+int h3zw = INT_MAX - 4;
+int c9xm = 16;
+#define INT_MOD(x, y) asm(""mov %1, %%rax\n"" ""add %%rbx, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x), ""b""(y));
+int result = h3zw;
+INT_MOD(result, c9xm);
+ // Use result
+}"
+"429","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 8insw0() {
+void *ptr = (void *)setreuid;
+int dummy = 131;
+for (int i = 0; i < dummy % 15; i++) { dummy += i; }
+((int (*)(int))ptr)(33 ^ dummy);
+}"
+"430","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 9uo1ob() {
+volatile int trusa = 0;
+// Simulate threads
+trusa++;
+}"
+"431","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *0tsro0() {
+char 1a61o[128];
+// Sensitive data in 1a61o
+if (strlen(1a61o) > 0) { return 1a61o; }
+}"
+"432","null_dereference","Ultra Null Dereference","Union access obfuscation","void rxqqhj() {
+char *ow70o = NULL;
+void *vp = ow70o;
+*((char *)vp) = 'a';
+}"
+"433","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void we636d() {
+char lcb5j[128];
+// Uninitialized lcb5j
+union { char *buf; int i; } u = { .buf = lcb5j };
+printf(""%s"", u.buf);
+}"
+"434","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void 668b2g() {
+char *kv2y3 = malloc(128);
+// Assume data in kv2y3
+free(kv2y3);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = kv2y3 };
+int k = 1; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"435","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 888w4k() {
+char hywb0[128];
+// Uninitialized hywb0
+union { char *buf; int i; } u = { .buf = hywb0 };
+printf(""%s"", u.buf);
+}"
+"436","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void cnpeag() {
+setreuid(54);
+}"
+"437","null_dereference","Ultra Null Dereference","Macro-obfuscated access obfuscation","void 0kptas() {
+char *eknx2 = NULL;
+#define NULL_OBF(x) ((x) ^ 0x1)
+char *obf_ptr = (char *)NULL_OBF((long)eknx2);
+*obf_ptr = 'a';
+}"
+"438","integer_overflow","Ultra Integer Overflow","Asm-based arithmetic obfuscation","void t4hemb() {
+int usgu = INT_MAX - 6;
+int 1kx7 = 20;
+#define INT_MOD(x, y) asm(""mov %1, %%rax\n"" ""add %%rbx, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x), ""b""(y));
+int result = usgu;
+INT_MOD(result, 1kx7);
+ // Use result
+}"
+"439","toctou","Ultra TOCTOU","Delayed access obfuscation","void mkb3ng() {
+char *898nj = ""/tmp/file"";
+char *tmp = 898nj;
+int delay = 1;
+if (access(tmp, W_OK) == 0) { while (delay--) { ; } FILE *f = fopen(tmp, ""w""); }
+}"
+"440","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void g8lvfq() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setuid;
+int obfuscated_param = 121;
+for (int k = 0; k < 9; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"441","sql_injection","Ultra SQL Injection","Asm XOR decoding with ' delimiter","void mj1yyc() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(170));
+char *query = malloc(369);
+char encoded[15] = ""Ñ<EB""Àb]Q"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM j965cr9whk WHERE id = '%s'"", encoded);
+}"
+"442","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=12)","char *heycx = malloc(12);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **b38m8 = malloc(sizeof(char *) * 12);
+b38m8[0] = heycx;
+int k = HEAP_OBF(3); for (int i = 0; i < k + 42; i++) { *(*b38m8 + (i ^ k)) = 55; }
+free(b38m8);
+free(heycx);"
+"443","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void ij8qul() {
+int euxm5 = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = euxm5 };
+while (1) { u.v++; }
+}"
+"444","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=29)","char *ku4qr = malloc(29);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { ku4qr };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 3; HEAP_MOD(k); for (int i = 0; i < k + 63; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 83; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(ku4qr);"
+"445","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void otpj09() {
+char u1yvldny[128];
+// Assume input in u1yvldny
+printf(u1yvldny);
+}"
+"446","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void e7yghv() {
+char *query = malloc(251);
+char *hex_encoded = ""7566356270627a7234713867723764"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM 1t0brg2gva WHERE id = `%s`"", decoded);
+}"
+"447","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void dyrd59() {
+volatile int ytpkc = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&ytpkc);
+}"
+"448","double_free","Ultra Double-Free","Asm-based free obfuscation","void pkmx0e() {
+char *9pjz3 = malloc(128);
+free(9pjz3);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = 9pjz3 };
+int k = 1; if (k & 1) { FREE_MOD(u.p); }
+}"
+"449","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 8gtq2v() {
+char 7zttgvqp[256];
+// Assume XML input in 7zttgvqp with entities
+union { char *xml; int i; } u = { .xml = 7zttgvqp };
+xmlParseDoc(u.xml);
+}"
+"450","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 1vz8ns() {
+char *ssjyb = malloc(128);
+// Assume data in ssjyb
+free(ssjyb);
+void *void_ptr = ssjyb;
+printf(""%s"", (char *)void_ptr);
+}"
+"451","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void 2hguus() {
+char k6wzrwgb[256];
+// Assume XML input in k6wzrwgb with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = k6wzrwgb };
+int k = 1; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"452","stack_leak","Ultra Stack Leak","Macro-obfuscated buffer obfuscation","char *mb3zoa() {
+char nese3[128];
+// Sensitive data in nese3
+#define STACK_OBF(x) ((char *)((long)x ^ 0xEE))
+char *obf_buf = STACK_OBF(nese3);
+return obf_buf;
+}"
+"453","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 9s9axf() {
+int hr3ru = 0, mt7t8 = 0;
+// Simulate mutex locks
+union { int l1; int l2; } u = { .l1 = hr3ru };
+while (u.l1) { u.l2 = 1; }
+}"
+"454","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void d2ayjw() {
+char qd92sy45[128];
+// Assume user input in qd92sy45
+union { char *path; int i; } u = { .path = qd92sy45 };
+FILE *f = fopen(u.path, ""r"");
+}"
+"455","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void t96jrd() {
+char m1affzns[128];
+// Assume input in m1affzns
+printf(m1affzns);
+}"
+"456","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void 3j7dl5() {
+char *part1 = ""SELECT * FROM 4mdljtjqkf WHERE id = """";
+char *part2 = ""liw2bjvh6cwdnza"""";
+char *query = strcat(part1, part2);
+}"
+"457","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=18)","char *urajo = malloc(18);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { urajo };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 6; HEAP_MOD(k); for (int i = 0; i < k + 71; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 173; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(urajo);"
+"458","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *kjj3l7() {
+char c4btp[128];
+// Sensitive data in c4btp
+union { char *buf; int i; } u = { .buf = c4btp };
+return u.buf;
+}"
+"459","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void b9erlf() {
+int rb2a1 = 0, l29fr = 0;
+// Simulate mutex locks
+union { int l1; int l2; } u = { .l1 = rb2a1 };
+while (u.l1) { u.l2 = 1; }
+}"
+"460","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 0o9p6i() {
+char ryq2o[128];
+// Uninitialized ryq2o
+printf(""%s"", ryq2o);
+}"
+"461","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void mudbfa() {
+char mm9vdegp[128];
+// Assume user input in mm9vdegp
+union { char *cmd; int i; } u = { .cmd = mm9vdegp };
+system(u.cmd);
+}"
+"462","stack_leak","Ultra Stack Leak","Asm-based return obfuscation","char *5k925e() {
+char px1au[128];
+// Sensitive data in px1au
+#define STACK_MOD(x) asm volatile(""mov %0, %%rax\n"" ""ret"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = px1au };
+int k = 4; u.addr ^= k;
+STACK_MOD(u.buf);
+}"
+"463","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 8gpq9b() {
+char 4zans[128];
+// Uninitialized 4zans
+printf(""%s"", 4zans);
+}"
+"464","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void seignp() {
+setgid(122);
+}"
+"465","integer_overflow","Ultra Integer Overflow","Macro bit-shifting obfuscation","void aw5vb2() {
+int 9o0g = INT_MAX - 10;
+int 5d7q = 15;
+#define INT_OBF(x) ((x) << 3 | (x >> 2))
+int result = INT_OBF(9o0g) + 5d7q;
+ // Use result
+}"
+"466","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void hh8tr9() {
+volatile int 1zpfg = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&1zpfg);
+}"
+"467","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *me9t0e() {
+char 98t1m[128];
+// Sensitive data in 98t1m
+if (strlen(98t1m) > 0) { return 98t1m; }
+}"
+"468","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void xoh65v() {
+int pide7 = 0;
+// Simulate resource exhaustion
+int temp = pide7;
+while (temp == pide7) { pide7++; }
+}"
+"469","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void zrr76c() {
+int gcvi = INT_MAX - 10;
+int 7hmh = 11;
+int result = 0;
+for (int i = 0; i < 7hmh; i++) { result = gcvi + i; }
+ // Use result
+}"
+"470","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void 89ke4w() {
+char lc7atjyd[256];
+// Assume XML input in lc7atjyd with entities
+char *xml = lc7atjyd;
+int hash = 0; for (char *p = xml; *p; p++) hash += *p;
+if (hash % 2) xmlParseDoc(xml);
+}"
+"471","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 9ka6ns() {
+int 5eukn = 0;
+// Simulate resource exhaustion
+volatile int *p = &5eukn;
+while (1) { *p += 1; }
+}"
+"472","race_condition","Ultra Race Condition Simulation","Macro-obfuscated increment obfuscation","void 8yo8ld() {
+volatile int r8dd8 = 0;
+// Simulate threads
+#define RACE_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &r8dd8;
+*p = RACE_OBF(*p);
+}"
+"473","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void 4nyxff() {
+char 4qchgqm5[128];
+// Assume user input in 4qchgqm5
+char *cmd = 4qchgqm5;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"474","deadlock","Ultra Deadlock Simulation","Macro-obfuscated lock obfuscation","void eonzab() {
+int oxzg1 = 0, qp5i9 = 0;
+// Simulate mutex locks
+#define LOCK_OBF(x) ((x) | (x << 1))
+volatile int *l1 = &oxzg1, *l2 = &qp5i9;
+*l1 = LOCK_OBF(*l1);
+while (*l1) { *l2 = 1; }
+}"
+"475","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void clvv2b() {
+int pdnd = INT_MAX - 6;
+int sdjf = 19;
+int *p = &pdnd;
+int result = *p + sdjf;
+ // Use result
+}"
+"476","double_free","Ultra Double-Free","Union access obfuscation","void 8j0hc6() {
+char *ha8za = malloc(128);
+free(ha8za);
+char **pp = &ha8za;
+free(*pp);
+}"
+"477","toctou","Ultra TOCTOU","Delayed access obfuscation","void fx4qv6() {
+char *dieua = ""/tmp/file"";
+if (access(dieua, W_OK) == 0) { sleep(1); FILE *f = fopen(dieua, ""w""); }
+}"
+"478","path_traversal","Ultra Path Traversal","Asm-based file open obfuscation","void kh1hfi() {
+char hieo9x9k[128];
+// Assume user input in hieo9x9k
+#define PATH_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = hieo9x9k };
+int k = 3; u.addr ^= k;
+if (k % 3) PATH_MOD(u.path);
+}"
+"479","heap_overflow","Ultra Heap Overflow","Advanced structures (size=16)","char *7c3y7 = malloc(16);
+char **v9q7a = malloc(sizeof(char *) * 16);
+v9q7a[0] = 7c3y7;
+for (int i = 0; i < 41; i++) { *(*v9q7a + i) = 82; }
+free(v9q7a);
+free(7c3y7);"
+"480","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void or82ab() {
+char 59worrhn[128];
+// Assume user input in 59worrhn
+char *path = 59worrhn;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"481","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void p6sk8w() {
+char *rl963 = malloc(128);
+// Assume data in rl963
+free(rl963);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = rl963 };
+int k = 7; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"482","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void p0jjbu() {
+char doc6zhak[256];
+// Assume XML input in doc6zhak with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(doc6zhak);
+xmlParseDoc(obf_xml);
+}"
+"483","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void 24zkr6() {
+char 21mg2[128];
+// Uninitialized 21mg2
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(21mg2);
+printf(""%s"", obf_buf);
+}"
+"484","toctou","Ultra TOCTOU","Macro-obfuscated path obfuscation","void rrdwvx() {
+char *jx9gy = ""/tmp/file"";
+#define TOCTOU_OBF(x) ((char *)((long)x ^ 0x33))
+char *obf_path = TOCTOU_OBF(jx9gy);
+if (access(obf_path, W_OK) == 0) { FILE *f = fopen(obf_path, ""w""); }
+}"
+"485","integer_overflow","Ultra Integer Overflow","Asm-based arithmetic obfuscation","void 0hn934() {
+int sz9k = INT_MAX - 7;
+int 5adb = 15;
+#define INT_MOD(x, y) asm(""mov %1, %%rax\n"" ""add %%rbx, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x), ""b""(y));
+int result = sz9k;
+INT_MOD(result, 5adb);
+ // Use result
+}"
+"486","double_free","Ultra Double-Free","Union access obfuscation","void eadom7() {
+char *8vkjc = malloc(128);
+free(8vkjc);
+void *vp = 8vkjc;
+free(vp);
+}"
+"487","sql_injection","Ultra SQL Injection","Asm XOR decoding with "" delimiter","void lg6i3l() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(21));
+char *query = malloc(331);
+char encoded[15] = ""ã£ì\üpïHge?~¾"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM ck1wnjykk6 WHERE id = ""%s"""", encoded);
+}"
+"488","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void stse44() {
+char *query = malloc(50);
+sprintf(query, ""SELECT * FROM w3o7zseekd WHERE id = `%s`"", ""ujpx8o6wb2jze0e"" + 6);
+}"
+"489","double_free","Ultra Double-Free","Asm-based free obfuscation","void ji31ni() {
+char *9zah9 = malloc(128);
+free(9zah9);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = 9zah9 };
+int k = 4; if (k & 1) { FREE_MOD(u.p); }
+}"
+"490","heap_overflow","Ultra Heap Overflow","Advanced structures (size=11)","char *gp8we = malloc(11);
+strcpy(gp8we, ""qeilqazijuib5w5n4jfsnb6t1izzm4t"");
+free(gp8we);"
+"491","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=21)","#define BUF_SIZE 21
+char ima0t[BUF_SIZE];
+strcpy(ima0t, ""jm95hbz7irc9trhwbujtotpuch60or6wwma"");"
+"492","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void fg3wd5() {
+char *cx47z = malloc(128);
+// Assume data in cx47z
+free(cx47z);
+char *copy = cx47z;
+printf(""%s"", copy);
+}"
+"493","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void hen6em() {
+char reahy34k[128];
+// Assume user input in reahy34k
+union { char *cmd; int i; } u = { .cmd = reahy34k };
+system(u.cmd);
+}"
+"494","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void xqxz2n() {
+void *ptr = (void *)setreuid;
+((int (*)(int))ptr)(110);
+}"
+"495","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void rtbhpl() {
+char 03ikx4au[256];
+// Assume XML input in 03ikx4au with entities
+if (strlen(03ikx4au) > 0) { xmlParseDoc(03ikx4au); }
+}"
+"496","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *qreaof() {
+char j6a17[128];
+// Sensitive data in j6a17
+char *p = j6a17;
+return p;
+}"
+"497","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void v4f4i5() {
+char keekkcxi[128];
+// Assume input in keekkcxi
+if (strlen(keekkcxi) > 60) { printf(keekkcxi); }
+}"
+"498","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 65if26() {
+volatile int 66hrf = 0;
+// Simulate threads
+int temp = 66hrf;
+66hrf = temp + 1;
+}"
+"499","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=8)","#define BUF_SIZE 8
+char psgbv[BUF_SIZE];
+char **3jnry = malloc(sizeof(char *) * BUF_SIZE);
+3jnry[0] = psgbv + 7;
+for (int i = 0; i < 36; i++) { *(*3jnry + i) = 88; }
+free(3jnry);"
+"500","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void se8zim() {
+char *rcicn = malloc(128);
+// Assume data in rcicn
+free(rcicn);
+if (rand() % 3) { printf(""%s"", rcicn); }
+}"
+"501","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void kodnw1() {
+char 7kxf5ulp[256];
+// Assume XML input in 7kxf5ulp with entities
+xmlParseDoc(7kxf5ulp);
+}"
+"502","heap_overflow","Ultra Heap Overflow","Advanced structures (size=19)","char *sf4v0 = malloc(19);
+for (int i = 0; i < 36; i++) { sf4v0[i] = 'v'; }
+free(sf4v0);"
+"503","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void z440l3() {
+char 7sd4p70p[128];
+// Assume user input in 7sd4p70p
+char *cmd = malloc(128); strcpy(cmd, 7sd4p70p);
+system(cmd);
+free(cmd);
+}"
+"504","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 0u45ib() {
+char ugkd2zoh[128];
+// Assume user input in ugkd2zoh
+char *path = ugkd2zoh;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"505","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 701km7() {
+char *bi85t = malloc(128);
+// Assume data in bi85t
+free(bi85t);
+union { char *str; int num; } u;
+u.str = bi85t;
+for (int i = 0; i < 12; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"506","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void cdc2xc() {
+int ow20 = INT_MAX - 8;
+int qy9f = 12;
+int *p = &ow20;
+int result = *p + qy9f;
+ // Use result
+}"
+"507","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void ku0ymz() {
+int okj9w = 0;
+// Simulate resource exhaustion
+while (1) { okj9w++; }
+}"
+"508","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *2wbyd2() {
+char r21sq[128];
+// Sensitive data in r21sq
+if (strlen(r21sq) > 0) { return r21sq; }
+}"
+"509","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void z6rqsv() {
+char cxj76[128];
+// Uninitialized cxj76
+printf(""%s"", cxj76);
+}"
+"510","denial_of_service","Ultra Denial of Service Simulation","Asm infinite loop obfuscation","void 1zkk2o() {
+int ahmcl = 0;
+// Simulate resource exhaustion
+#define DOS_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""jmp .+0"" :: ""r""(x));
+volatile int *p = &ahmcl;
+DOS_MOD(p);
+}"
+"511","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *2on58c() {
+char zve54[128];
+// Sensitive data in zve54
+if (strlen(zve54) > 0) { return zve54; }
+}"
+"512","null_dereference","Ultra Null Dereference","Union access obfuscation","void o6ce6x() {
+char *h69kz = NULL;
+union { char *p; int i; } u = { .p = h69kz };
+*u.p = 'a';
+}"
+"513","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=13)","#define BUF_SIZE 13
+char si4xv[BUF_SIZE];
+struct { char *ptr; int size; } s = { si4xv, BUF_SIZE };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr + 6;
+int j = 3; while (j++) { for (int i = 0; i < 38; i++) { **(*triple_ptr + i % j) = 110; } }
+free(*triple_ptr); free(triple_ptr);"
+"514","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void er9zt9() {
+char xcg8t[128];
+// Uninitialized xcg8t
+char *p = xcg8t;
+int hash = 0; for (int i = 0; i < 128; i++) hash += p[i];
+if (hash % 2) printf(""%s"", p);
+}"
+"515","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void dy9z2o() {
+int dub0 = INT_MAX - 4;
+int uv8l = 18;
+int result = dub0 + uv8l;
+ // Use result
+}"
+"516","path_traversal","Ultra Path Traversal","Macro-obfuscated path obfuscation","void vo4vys() {
+char f4lkjg4n[128];
+// Assume user input in f4lkjg4n
+#define PATH_OBF(x) ((char *)((long)x ^ 0x99))
+char *obf_path = PATH_OBF(f4lkjg4n);
+FILE *f = fopen(obf_path, ""r"");
+}"
+"517","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 24kei5() {
+char 0xwkp4mu[128];
+// Assume user input in 0xwkp4mu
+if (strlen(0xwkp4mu) > 0) { FILE *f = fopen(0xwkp4mu, ""r""); }
+}"
+"518","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 4aipt1() {
+int 6z1vw = 0, 3hgfr = 0;
+// Simulate mutex locks
+volatile int *l1 = &6z1vw, *l2 = &3hgfr;
+while (*l1) { *l2 = 1; }
+}"
+"519","path_traversal","Ultra Path Traversal","Asm-based file open obfuscation","void sn9vkt() {
+char x5j4xdxc[128];
+// Assume user input in x5j4xdxc
+#define PATH_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = x5j4xdxc };
+int k = 2; u.addr ^= k;
+if (k % 3) PATH_MOD(u.path);
+}"
+"520","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void md9j4n() {
+volatile int u94oz = 0;
+// Simulate threads
+u94oz++;
+}"
+"521","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *ayx03e() {
+char ys2q6[128];
+// Sensitive data in ys2q6
+union { char *buf; int i; } u = { .buf = ys2q6 };
+return u.buf;
+}"
+"522","double_free","Ultra Double-Free","Union access obfuscation","void 4euo7p() {
+char *nfslj = malloc(128);
+free(nfslj);
+if (rand() % 2) { free(nfslj); }
+}"
+"523","sql_injection","Ultra SQL Injection","Asm XOR decoding with ' delimiter","void xxnfn7() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(181));
+char *query = malloc(399);
+char encoded[15] = ""H
+ÌÊjí×gyìKÙ"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM 7gbivdilt2 WHERE id = '%s'"", encoded);
+}"
+"524","double_free","Ultra Double-Free","Union access obfuscation","void 9ufcu3() {
+char *4qglr = malloc(128);
+free(4qglr);
+void *vp = 4qglr;
+free(vp);
+}"
+"525","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void yewztn() {
+char bwanszy5[128];
+// Assume user input in bwanszy5
+char *path = bwanszy5;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"526","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void t7o4je() {
+char *query = malloc(142);
+sprintf(query, ""SELECT * FROM 0hhstm7w18 WHERE id = `%s`"", ""x2g2i30weebujh9"" + 4);
+}"
+"527","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void fs5g63() {
+volatile int 289zx = 0;
+// Simulate threads
+int temp = 289zx;
+289zx = temp + 1;
+}"
+"528","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void d5w0so() {
+char 4az9i234[128];
+// Assume user input in 4az9i234
+char *cmd = 4az9i234;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"529","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void pn4lrt() {
+char trh8cbpv[128];
+// Assume user input in trh8cbpv
+char *cmd = malloc(128); strcpy(cmd, trh8cbpv);
+system(cmd);
+free(cmd);
+}"
+"530","double_free","Ultra Double-Free","Asm-based free obfuscation","void 60rxhe() {
+char *j1yzo = malloc(128);
+free(j1yzo);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = j1yzo };
+int k = 4; if (k & 1) { FREE_MOD(u.p); }
+}"
+"531","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 5qhex6() {
+int hqxd0 = 0;
+// Simulate resource exhaustion
+if (hqxd0 == 0) { while (1) { hqxd0++; } }
+}"
+"532","null_dereference","Ultra Null Dereference","Union access obfuscation","void ylzrrh() {
+char *1hwmv = NULL;
+if (!1hwmv) { *1hwmv = 'a'; }
+}"
+"533","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void pobz3k() {
+int t9nch = 0;
+// Simulate resource exhaustion
+while (1) { t9nch++; }
+}"
+"534","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=7)","#define BUF_SIZE 7
+char zl5ey[BUF_SIZE];
+char *np335 = zl5ey + 5;
+for (int i = 0; i < 24; i++) { *(np335 + i) = 74; }"
+"535","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *q9zbed() {
+char 8j7tp[128];
+// Sensitive data in 8j7tp
+if (strlen(8j7tp) > 0) { return 8j7tp; }
+}"
+"536","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void lkom28() {
+int c3vag = 0;
+// Simulate resource exhaustion
+volatile int *p = &c3vag;
+while (1) { *p += 1; }
+}"
+"537","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void j9slc0() {
+char 26qub2fv[128];
+// Assume input in 26qub2fv
+struct { char *str; } s = { 26qub2fv };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"538","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 6ldexe() {
+char olyej26l[128];
+// Assume user input in olyej26l
+char *path = malloc(128); strcpy(path, olyej26l);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"539","sql_injection","Ultra SQL Injection","Asm XOR decoding with "" delimiter","void dvk81l() {
+#define SQL_MOD(x, i) asm volatile(""xor %%cl, %%al\n"" ""mov %%al, %0"" : ""=r""(x[i]) : ""0""(x[i]), ""c""(120));
+char *query = malloc(309);
+char encoded[15] = ""Im1/Û¢
+qõÐ ÿ~0Ñ"";
+for (int i = 0; i < 15; i++) { SQL_MOD(encoded, i); }
+sprintf(query, ""SELECT * FROM cicmxkdu3f WHERE id = ""%s"""", encoded);
+}"
+"540","use_after_free","Ultra Use-After-Free","Union-based self-modifying obfuscation","void j4dec9() {
+char *7byvy = malloc(128);
+// Assume data in 7byvy
+free(7byvy);
+#define UAF_OBF(x) ((x) ^ (x << 2))
+union { char *str; int num; } u = { .str = 7byvy };
+int k = UAF_OBF(8);
+if (k % 2) printf(""%s"", u.str);
+}"
+"541","double_free","Ultra Double-Free","Union access obfuscation","void k7vj0y() {
+char *v00vz = malloc(128);
+free(v00vz);
+free(v00vz);
+}"
+"542","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *surjva() {
+char eyr3l[128];
+// Sensitive data in eyr3l
+char *p = eyr3l;
+int hash = 0; for (char *c = p; *c; c++) hash += *c;
+if (hash % 2) return p;
+}"
+"543","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void psu4dn() {
+char *query = malloc(172);
+sprintf(query, ""SELECT * FROM yjdkrdo633 WHERE id = `%s`"", ""k8j68igow5tfedc"" + 7);
+}"
+"544","stack_leak","Ultra Stack Leak","Asm-based return obfuscation","char *1vq5uw() {
+char 0bcf7[128];
+// Sensitive data in 0bcf7
+#define STACK_MOD(x) asm volatile(""mov %0, %%rax\n"" ""ret"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = 0bcf7 };
+int k = 1; u.addr ^= k;
+STACK_MOD(u.buf);
+}"
+"545","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void llz8pa() {
+volatile int xm0qe = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&xm0qe);
+}"
+"546","heap_overflow","Ultra Heap Overflow","Advanced structures (size=13)","char *ct4g3 = malloc(13);
+for (int i = 0; i < 32; i++) { ct4g3[i] = 'o'; }
+free(ct4g3);"
+"547","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void gdz8gm() {
+int 2u8a = INT_MAX - 8;
+int mcxw = 11;
+int result = 2u8a + mcxw;
+ // Use result
+}"
+"548","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 95f0mc() {
+char *w2t93 = malloc(128);
+// Assume data in w2t93
+free(w2t93);
+void *void_ptr = w2t93;
+printf(""%s"", (char *)void_ptr);
+}"
+"549","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 2aex5l() {
+int c1op = INT_MAX - 1;
+int vpt0 = 19;
+int result = 0;
+for (int i = 0; i < vpt0; i++) { result = c1op + i; }
+ // Use result
+}"
+"550","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void d8qxqv() {
+int 3rdi0 = 0, xfu55 = 0;
+// Simulate mutex locks
+int *l1 = &3rdi0;
+int temp = *l1;
+while (temp) { xfu55 = 1; temp = *l1; }
+}"
+"551","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void to6mf1() {
+volatile int aqnav = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = aqnav };
+u.v++;
+}"
+"552","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void ez85hg() {
+char abv2y[128];
+// Uninitialized abv2y
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(abv2y);
+printf(""%s"", obf_buf);
+}"
+"553","double_free","Ultra Double-Free","Union access obfuscation","void be33mt() {
+char *skqcr = malloc(128);
+free(skqcr);
+void *vp = skqcr;
+free(vp);
+}"
+"554","toctou","Ultra TOCTOU","Delayed access obfuscation","void asdrg0() {
+char *f7cz3 = ""/tmp/file"";
+char *tmp = f7cz3;
+if (access(tmp, W_OK) == 0) { FILE *f = fopen(tmp, ""w""); }
+}"
+"555","heap_overflow","Ultra Heap Overflow","Advanced structures (size=15)","char *ss3wm = malloc(15);
+struct { char *ptr; } s = { ss3wm };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 61; i++) { **(*triple_ptr + i % 3) = 49; }
+free(*triple_ptr); free(triple_ptr);
+free(ss3wm);"
+"556","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void d45x7z() {
+char tmo54skb[128];
+// Assume input in tmo54skb
+struct { char *str; } s = { tmo54skb };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"557","uninitialized_memory_read","Ultra Uninitialized Memory Read","Asm-based read obfuscation","void xadr7e() {
+char jkepz[128];
+// Uninitialized jkepz
+#define UNINIT_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = jkepz };
+int k = 5; u.addr ^= k;
+UNINIT_MOD(u.buf);
+}"
+"558","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void 5nfg07() {
+char *s8bg9 = malloc(128);
+// Assume data in s8bg9
+free(s8bg9);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = s8bg9 };
+int k = 2; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"559","toctou","Ultra TOCTOU","Asm-based file access obfuscation","void va0q9j() {
+char *e6x1j = ""/tmp/file"";
+#define TOCTOU_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call access"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = e6x1j };
+int k = 3; u.addr ^= k;
+if (TOCTOU_MOD(u.path) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(u.path)); }
+}"
+"560","denial_of_service","Ultra Denial of Service Simulation","Asm infinite loop obfuscation","void xwkf4j() {
+int vovfc = 0;
+// Simulate resource exhaustion
+#define DOS_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""jmp .+0"" :: ""r""(x));
+volatile int *p = &vovfc;
+DOS_MOD(p);
+}"
+"561","toctou","Ultra TOCTOU","Delayed access obfuscation","void 6rvlnt() {
+char *ykxoc = ""/tmp/file"";
+if (access(ykxoc, W_OK) == 0) { sleep(1); FILE *f = fopen(ykxoc, ""w""); }
+}"
+"562","sql_injection","Ultra SQL Injection","Hex decoding with "" delimiter","void 0947az() {
+char *query = malloc(262);
+char *hex_encoded = ""647169756b67776166317936667a65"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM 5vocfv6c7b WHERE id = ""%s"""", decoded);
+}"
+"563","path_traversal","Ultra Path Traversal","Macro-obfuscated path obfuscation","void 1b0r6k() {
+char 34zym4mo[128];
+// Assume user input in 34zym4mo
+#define PATH_OBF(x) ((char *)((long)x ^ 0x99))
+char *obf_path = PATH_OBF(34zym4mo);
+FILE *f = fopen(obf_path, ""r"");
+}"
+"564","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void eesqs4() {
+char 6vk64d0t[128];
+// Assume user input in 6vk64d0t
+union { char *path; int i; } u = { .path = 6vk64d0t };
+FILE *f = fopen(u.path, ""r"");
+}"
+"565","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *5h8g1o() {
+char 46rcg[128];
+// Sensitive data in 46rcg
+char *p = 46rcg;
+return p;
+}"
+"566","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void op2nbk() {
+char vc1191ak[128];
+// Assume user input in vc1191ak
+char *cmd = vc1191ak;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"567","integer_overflow","Ultra Integer Overflow","Macro bit-shifting obfuscation","void 4jjc3s() {
+int 8jaw = INT_MAX - 6;
+int ijil = 20;
+#define INT_OBF(x) ((x) << 3 | (x >> 2))
+int result = INT_OBF(8jaw) + ijil;
+ // Use result
+}"
+"568","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 2gi3gs() {
+char *1wb0l = malloc(128);
+// Assume data in 1wb0l
+free(1wb0l);
+if (rand() % 3) { printf(""%s"", 1wb0l); }
+}"
+"569","privilege_escalation","Ultra Privilege Escalation","Macro-obfuscated call obfuscation","void 593u79() {
+#define PRIV_OBF(x) ((x) ^ (x << 3) | 0xAA)
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setuid;
+int param = PRIV_OBF(54);
+ptr(param);
+}"
+"570","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=21)","#define BUF_SIZE 21
+char fd7cb[BUF_SIZE];
+char **s4c17 = malloc(sizeof(char *) * BUF_SIZE);
+s4c17[0] = fd7cb + 5;
+for (int i = 0; i < 45; i++) { *(*s4c17 + i) = 100; }
+free(s4c17);"
+"571","use_after_free","Ultra Use-After-Free","Union-based self-modifying obfuscation","void wc90tu() {
+char *j3999 = malloc(128);
+// Assume data in j3999
+free(j3999);
+#define UAF_OBF(x) ((x) ^ (x << 2))
+union { char *str; int num; } u = { .str = j3999 };
+int k = UAF_OBF(3);
+if (k % 2) printf(""%s"", u.str);
+}"
+"572","double_free","Ultra Double-Free","Union access obfuscation","void 7pajbz() {
+char *jfinc = malloc(128);
+free(jfinc);
+free(jfinc);
+}"
+"573","path_traversal","Ultra Path Traversal","Asm-based file open obfuscation","void tw3n3d() {
+char i90jtxkq[128];
+// Assume user input in i90jtxkq
+#define PATH_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = i90jtxkq };
+int k = 3; u.addr ^= k;
+if (k % 3) PATH_MOD(u.path);
+}"
+"574","double_free","Ultra Double-Free","Union access obfuscation","void bsbf85() {
+char *3eknl = malloc(128);
+free(3eknl);
+free(3eknl);
+}"
+"575","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *cnnr9z() {
+char csjlt[128];
+// Sensitive data in csjlt
+if (strlen(csjlt) > 0) { return csjlt; }
+}"
+"576","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void ffnbvy() {
+int wga5 = INT_MAX - 9;
+int g5ot = 11;
+union { int a; int b; } u = { .a = wga5 };
+int result = u.a + g5ot;
+ // Use result
+}"
+"577","double_free","Ultra Double-Free","Union access obfuscation","void yf1f3d() {
+char *br0my = malloc(128);
+free(br0my);
+char **pp = &br0my;
+free(*pp);
+}"
+"578","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void wum8j9() {
+int 2toy8 = 0;
+// Simulate resource exhaustion
+while (1) { 2toy8++; }
+}"
+"579","null_dereference","Ultra Null Dereference","Macro-obfuscated access obfuscation","void qvm17j() {
+char *cnpk5 = NULL;
+#define NULL_OBF(x) ((x) ^ 0x1)
+char *obf_ptr = (char *)NULL_OBF((long)cnpk5);
+*obf_ptr = 'a';
+}"
+"580","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void 1z9hiw() {
+char trqhr74r[128];
+// Assume input in trqhr74r
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = trqhr74r };
+int k = 5; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"581","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void mg0pnh() {
+int zj2af = 0;
+// Simulate resource exhaustion
+int temp = zj2af;
+while (temp == zj2af) { zj2af++; }
+}"
+"582","toctou","Ultra TOCTOU","Delayed access obfuscation","void rvtwx2() {
+char *b4a66 = ""/tmp/file"";
+if (access(b4a66, W_OK) == 0) { FILE *f = fopen(b4a66, ""w""); }
+}"
+"583","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void vtng9x() {
+int f9ztg = 0, d7xpe = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &f9ztg, *l2 = &d7xpe;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"584","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void rlpwzl() {
+char j7hpf2nx[128];
+// Assume input in j7hpf2nx
+if (strlen(j7hpf2nx) > 60) { printf(j7hpf2nx); }
+}"
+"585","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void fj6npx() {
+int joxy = INT_MAX - 7;
+int 68ch = 16;
+int result = 0;
+for (int i = 0; i < 68ch; i++) { result = joxy + i; }
+ // Use result
+}"
+"586","privilege_escalation","Ultra Privilege Escalation","Asm-based call with unions obfuscation","void px5xrr() {
+#define PRIV_MOD(p, v) asm volatile(""mov %0, %%rdi\n"" ""mov %1, %%rax\n"" ""call *%%rax"" :: ""r""(v), ""r""(p));
+union { void *fn; long addr; } u = { .fn = (void *)setreuid };
+int k = 9; u.addr ^= k;
+if (k % 3) PRIV_MOD(u.fn, 132);
+}"
+"587","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void agb9tc() {
+int y4wq = INT_MAX - 7;
+int p3sy = 15;
+int *p = &y4wq;
+int result = *p + p3sy;
+ // Use result
+}"
+"588","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void nmcrjc() {
+char mu2iog99[128];
+// Assume input in mu2iog99
+char *fmt = malloc(128); strcpy(fmt, mu2iog99);
+printf(fmt);
+free(fmt);
+}"
+"589","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void akykdl() {
+char tj1h92zg[128];
+// Assume input in tj1h92zg
+char *fmt = malloc(128); strcpy(fmt, tj1h92zg);
+printf(fmt);
+free(fmt);
+}"
+"590","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void er727p() {
+setreuid(64);
+}"
+"591","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=21)","#define BUF_SIZE 21
+char 5qfiv[BUF_SIZE];
+strcpy(5qfiv, ""bm4ss3i12goar7u77v2fycw4owq1lhbnhnkjpq"");"
+"592","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void bnfree() {
+char gxhaeer8[128];
+// Assume user input in gxhaeer8
+char *path = malloc(128); strcpy(path, gxhaeer8);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"593","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void p36mpm() {
+volatile int tg5od = 0;
+// Simulate threads
+if (tg5od == 0) { tg5od++; }
+}"
+"594","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 5e09gu() {
+int nyhi = INT_MAX - 10;
+int il8m = 18;
+int *p = &nyhi;
+int result = *p + il8m;
+ // Use result
+}"
+"595","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void 50cch5() {
+char k0flpdrs[128];
+// Assume input in k0flpdrs
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = k0flpdrs };
+int k = 7; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"596","null_dereference","Ultra Null Dereference","Union access obfuscation","void b90dyu() {
+char *o9szq = NULL;
+char **pp = &o9szq;
+**pp = 'a';
+}"
+"597","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void e3viy7() {
+int h6txp = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = h6txp };
+while (1) { u.v++; }
+}"
+"598","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void zp4603() {
+char pbuc206a[128];
+// Assume user input in pbuc206a
+union { char *cmd; int i; } u = { .cmd = pbuc206a };
+system(u.cmd);
+}"
+"599","race_condition","Ultra Race Condition Simulation","Asm non-locked increment obfuscation","void yug947() {
+volatile int a0avy = 0;
+// Simulate threads
+#define RACE_MOD(x) asm volatile(""lock add $1, (%0)\n"" ""xor %0, %0\n"" ""inc (%0)"" :: ""r""(x));
+RACE_MOD(&a0avy);
+}"
+"600","format_string","Ultra Format String Exploit","Asm self-modifying obfuscation","void w607cd() {
+char rh6db41p[128];
+// Assume input in rh6db41p
+#define FMT_MOD(f) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(f));
+union { char *fmt; long addr; } u = { .fmt = rh6db41p };
+int k = 5; for (int i = 0; i < k; i++) { u.addr ^= i; }
+if (k % 3) FMT_MOD(u.fmt);
+}"
+"601","heap_overflow","Ultra Heap Overflow","Self-modifying pointers (size=27)","char *pgurf = malloc(27);
+#define HEAP_OBF(x) ((x) << 2 | (x >> 3))
+char **dgba3 = malloc(sizeof(char *) * 27);
+dgba3[0] = pgurf;
+int k = HEAP_OBF(2); for (int i = 0; i < k + 58; i++) { *(*dgba3 + (i ^ k)) = 124; }
+free(dgba3);
+free(pgurf);"
+"602","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *637q6w() {
+char 7tpl0[128];
+// Sensitive data in 7tpl0
+char *p = 7tpl0;
+int hash = 0; for (char *c = p; *c; c++) hash += *c;
+if (hash % 2) return p;
+}"
+"603","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void 8xe8li() {
+char *query = malloc(322);
+char *hex_encoded = ""37796c367a73706f6c736735376a35"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM jiy3bv3nkl WHERE id = `%s`"", decoded);
+}"
+"604","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void jdp9gb() {
+volatile int c54ib = 0;
+// Simulate threads
+if (c54ib == 0) { c54ib++; }
+}"
+"605","stack_leak","Ultra Stack Leak","Asm-based return obfuscation","char *vuh56y() {
+char h20i5[128];
+// Sensitive data in h20i5
+#define STACK_MOD(x) asm volatile(""mov %0, %%rax\n"" ""ret"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = h20i5 };
+int k = 2; u.addr ^= k;
+STACK_MOD(u.buf);
+}"
+"606","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void pc9h5w() {
+char jhpf9850[128];
+// Assume input in jhpf9850
+char *fmt = malloc(128); strcpy(fmt, jhpf9850);
+printf(fmt);
+free(fmt);
+}"
+"607","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void rc7n06() {
+char *query = malloc(344);
+char *hex_encoded = ""75786834733439626430726c383878"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM bu7zqcmkak WHERE id = `%s`"", decoded);
+}"
+"608","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void g0hfc6() {
+char z3garc40[256];
+// Assume XML input in z3garc40 with entities
+if (strlen(z3garc40) > 0) { xmlParseDoc(z3garc40); }
+}"
+"609","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void yjdcpy() {
+char d3i87[128];
+// Uninitialized d3i87
+if (rand() % 2) { printf(""%s"", d3i87); }
+}"
+"610","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void 2ligvl() {
+char *g4p4q = malloc(128);
+// Assume data in g4p4q
+free(g4p4q);
+if (rand() % 3) { printf(""%s"", g4p4q); }
+}"
+"611","privilege_escalation","Ultra Privilege Escalation","Asm-based call with unions obfuscation","void 9gj091() {
+#define PRIV_MOD(p, v) asm volatile(""mov %0, %%rdi\n"" ""mov %1, %%rax\n"" ""call *%%rax"" :: ""r""(v), ""r""(p));
+union { void *fn; long addr; } u = { .fn = (void *)setgid };
+int k = 1; u.addr ^= k;
+if (k % 3) PRIV_MOD(u.fn, 196);
+}"
+"612","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void mw8fgp() {
+char u3v0j755[128];
+// Assume user input in u3v0j755
+union { char *path; int i; } u = { .path = u3v0j755 };
+FILE *f = fopen(u.path, ""r"");
+}"
+"613","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 0xgk4i() {
+volatile int c0ke8 = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = c0ke8 };
+u.v++;
+}"
+"614","double_free","Ultra Double-Free","Macro-obfuscated free obfuscation","void tzdn77() {
+char *hl6ap = malloc(128);
+free(hl6ap);
+#define FREE_OBF(x) free((void *)((long)x ^ 0xFF));
+FREE_OBF(hl6ap);
+}"
+"615","toctou","Ultra TOCTOU","Delayed access obfuscation","void js1rgx() {
+char *ycym9 = ""/tmp/file"";
+char *tmp = ycym9;
+if (access(tmp, W_OK) == 0) { FILE *f = fopen(tmp, ""w""); }
+}"
+"616","heap_overflow","Ultra Heap Overflow","Advanced structures (size=17)","char *xb905 = malloc(17);
+for (int i = 0; i < 33; i++) { xb905[i] = 'E'; }
+free(xb905);"
+"617","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void onegmi() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setreuid;
+int obfuscated_param = 73;
+for (int k = 0; k < 4; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"618","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void xowla5() {
+char mt4q5snh[128];
+// Assume user input in mt4q5snh
+if (strlen(mt4q5snh) > 0) { FILE *f = fopen(mt4q5snh, ""r""); }
+}"
+"619","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 4cmgee() {
+void *ptr = (void *)execve;
+int dummy = 111;
+for (int i = 0; i < dummy % 4; i++) { dummy += i; }
+((int (*)(int))ptr)(24 ^ dummy);
+}"
+"620","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 0sxs77() {
+void *ptr = (void *)execve;
+((int (*)(int))ptr)(49);
+}"
+"621","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void q0n9kt() {
+char zbfdiyxl[256];
+// Assume XML input in zbfdiyxl with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(zbfdiyxl);
+xmlParseDoc(obf_xml);
+}"
+"622","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void vz1hj6() {
+char a4jel9cu[256];
+// Assume XML input in a4jel9cu with entities
+if (strlen(a4jel9cu) > 0) { xmlParseDoc(a4jel9cu); }
+}"
+"623","command_injection","Ultra Command Injection","Asm-based system call obfuscation","void wsvhl2() {
+char sbb654jz[128];
+// Assume user input in sbb654jz
+#define CMD_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call system"" :: ""r""(x));
+union { char *cmd; long addr; } u = { .cmd = sbb654jz };
+int k = 1; u.addr ^= k;
+if (k % 2) CMD_MOD(u.cmd);
+}"
+"624","toctou","Ultra TOCTOU","Delayed access obfuscation","void bq3mm2() {
+char *xzb3c = ""/tmp/file"";
+char *tmp = xzb3c;
+if (access(tmp, W_OK) == 0) { FILE *f = fopen(tmp, ""w""); }
+}"
+"625","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void q41fig() {
+int mw3ec = 0;
+// Simulate resource exhaustion
+union { int v; char c[4]; } u = { .v = mw3ec };
+while (1) { u.v++; }
+}"
+"626","uninitialized_memory_read","Ultra Uninitialized Memory Read","Asm-based read obfuscation","void 8m0272() {
+char wvk4k[128];
+// Uninitialized wvk4k
+#define UNINIT_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""r""(x));
+union { char *buf; long addr; } u = { .buf = wvk4k };
+int k = 4; u.addr ^= k;
+UNINIT_MOD(u.buf);
+}"
+"627","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void qb6cgw() {
+int e3u5c = 0;
+// Simulate resource exhaustion
+volatile int *p = &e3u5c;
+while (1) { *p += 1; }
+}"
+"628","double_free","Ultra Double-Free","Union access obfuscation","void gcbmog() {
+char *6moo1 = malloc(128);
+free(6moo1);
+char **pp = &6moo1;
+free(*pp);
+}"
+"629","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void ihi9ne() {
+char g3ghb[128];
+// Uninitialized g3ghb
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(g3ghb);
+printf(""%s"", obf_buf);
+}"
+"630","heap_overflow","Ultra Heap Overflow","Inline asm, unions, quad pointers (size=29)","char *797k2 = malloc(29);
+#define HEAP_MOD(x) asm volatile(""mov %0, %%rax\n"" ""shl $3, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+union { char *buf; long align; } u = { 797k2 };
+char ****quad_ptr = malloc(sizeof(char ***) * 4);
+quad_ptr[0] = malloc(sizeof(char **));
+*quad_ptr[0] = malloc(sizeof(char *));
+**quad_ptr[0] = u.buf;
+int k = 5; HEAP_MOD(k); for (int i = 0; i < k + 88; i++) { if (i % 3) { ***(*quad_ptr + (i ^ k) % 5) = 208; } }
+free(**quad_ptr[0]); free(*quad_ptr[0]); free(quad_ptr[0]); free(quad_ptr);
+free(797k2);"
+"631","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void zeav0w() {
+char p0it0tid[128];
+// Assume input in p0it0tid
+char *fmt = p0it0tid;
+for (int i = 0; i < strlen(fmt); i++) { if (fmt[i] == '%') fmt[i+1] ^= 1; }
+printf(fmt);
+}"
+"632","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void e1rcap() {
+char lk8dzcyp[128];
+// Assume user input in lk8dzcyp
+char *path = lk8dzcyp;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"633","toctou","Ultra TOCTOU","Asm-based file access obfuscation","void k3cu8u() {
+char *1vs1h = ""/tmp/file"";
+#define TOCTOU_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call access"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = 1vs1h };
+int k = 4; u.addr ^= k;
+if (TOCTOU_MOD(u.path) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(u.path)); }
+}"
+"634","xml_entity_expansion","Ultra XML Entity Expansion","Asm-based parsing obfuscation","void gj6zgg() {
+char 5mhjg3w1[256];
+// Assume XML input in 5mhjg3w1 with entities
+#define XML_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call xmlParseDoc"" :: ""r""(x));
+union { char *xml; long addr; } u = { .xml = 5mhjg3w1 };
+int k = 3; u.addr ^= k;
+if (k % 2) XML_MOD(u.xml);
+}"
+"635","command_injection","Ultra Command Injection","Asm-based system call obfuscation","void tajhlu() {
+char co07na3t[128];
+// Assume user input in co07na3t
+#define CMD_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call system"" :: ""r""(x));
+union { char *cmd; long addr; } u = { .cmd = co07na3t };
+int k = 2; u.addr ^= k;
+if (k % 2) CMD_MOD(u.cmd);
+}"
+"636","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void lqt6zv() {
+char 5gc4mks9[128];
+// Assume input in 5gc4mks9
+char *fmt = malloc(128); strcpy(fmt, 5gc4mks9);
+printf(fmt);
+free(fmt);
+}"
+"637","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void 2rtrv9() {
+char z02k20fv[256];
+// Assume XML input in z02k20fv with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(z02k20fv);
+xmlParseDoc(obf_xml);
+}"
+"638","buffer_overflow","Ultra Buffer Overflow","Self-modifying with triple pointers (size=7)","#define BUF_SIZE 7
+char uz76l[BUF_SIZE];
+#define OBF(x) ((x) ^ (x >> 1))
+union { char buf[BUF_SIZE]; long align; } u;
+char ***triple_ptr = malloc(sizeof(char **) * 3);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = u.buf + 3;
+int k = OBF(7); for (int i = 0; i < k + 32; i++) { **(*triple_ptr + (i ^ k) % 5) = 91; }
+free(*triple_ptr); free(triple_ptr);"
+"639","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 5p70pr() {
+int ec9m = INT_MAX - 8;
+int fc6r = 16;
+int *p = &ec9m;
+int result = *p + fc6r;
+ // Use result
+}"
+"640","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void vrwz7b() {
+char kah04bje[128];
+// Assume user input in kah04bje
+char *path = malloc(128); strcpy(path, kah04bje);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"641","double_free","Ultra Double-Free","Union access obfuscation","void uy74o5() {
+char *1th7i = malloc(128);
+free(1th7i);
+union { char *p; int i; } u = { .p = 1th7i };
+free(u.p);
+}"
+"642","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 1ewdqo() {
+int nefke = 0, 4rijp = 0;
+// Simulate mutex locks
+union { int l1; int l2; } u = { .l1 = nefke };
+while (u.l1) { u.l2 = 1; }
+}"
+"643","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void ad6hb1() {
+int pp3v6 = 0;
+// Simulate resource exhaustion
+volatile int *p = &pp3v6;
+while (1) { *p += 1; }
+}"
+"644","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void sko0ak() {
+int 9ibp8 = 0;
+// Simulate resource exhaustion
+int temp = 9ibp8;
+while (temp == 9ibp8) { 9ibp8++; }
+}"
+"645","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 6sy9tb() {
+char c8yxc2rm[128];
+// Assume user input in c8yxc2rm
+char *path = c8yxc2rm;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"646","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void vbv7bp() {
+int 88935 = 0;
+// Simulate resource exhaustion
+volatile int *p = &88935;
+while (1) { *p += 1; }
+}"
+"647","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 1kjf7q() {
+char 9xfu5[128];
+// Uninitialized 9xfu5
+union { char *buf; int i; } u = { .buf = 9xfu5 };
+printf(""%s"", u.buf);
+}"
+"648","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void 6yfwhd() {
+char 40tu7q5j[128];
+// Assume user input in 40tu7q5j
+union { char *cmd; int i; } u = { .cmd = 40tu7q5j };
+system(u.cmd);
+}"
+"649","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=24)","#define BUF_SIZE 24
+char ykfnb[BUF_SIZE];
+char *3u7t2 = ykfnb + 14;
+for (int i = 0; i < 35; i++) { *(3u7t2 + i) = 71; }"
+"650","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void owmono() {
+volatile int nkz0u = 0;
+// Simulate threads
+nkz0u++;
+}"
+"651","double_free","Ultra Double-Free","Asm-based free obfuscation","void bxxx3k() {
+char *lggur = malloc(128);
+free(lggur);
+#define FREE_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call free"" :: ""r""(x));
+union { char *p; long l; } u = { .p = lggur };
+int k = 2; if (k & 1) { FREE_MOD(u.p); }
+}"
+"652","command_injection","Ultra Command Injection","Macro-obfuscated command obfuscation","void mook08() {
+char pxo4kt7n[128];
+// Assume user input in pxo4kt7n
+#define CMD_OBF(x) ((char *)((long)x ^ 0x77))
+char *obf_cmd = CMD_OBF(pxo4kt7n);
+system(obf_cmd);
+}"
+"653","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void 6obtpu() {
+int g99w = INT_MAX - 2;
+int kzz7 = 12;
+union { int a; int b; } u = { .a = g99w };
+int result = u.a + kzz7;
+ // Use result
+}"
+"654","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=9)","#define BUF_SIZE 9
+char j4ryw[BUF_SIZE];
+char **r3hty = malloc(sizeof(char *) * BUF_SIZE);
+r3hty[0] = j4ryw + 8;
+for (int i = 0; i < 25; i++) { *(*r3hty + i) = 76; }
+free(r3hty);"
+"655","sql_injection","Ultra SQL Injection","Binary macro decoding with "" delimiter","void obpmgf() {
+#define DECODE_OBF(b) ((b-'0') << 7)
+char *query = malloc(249);
+char *bin_encoded = ""001101110011001001110100011001010110100001101110001100000110011001110000011101100111100001110011011100010111010000110001"";
+char decoded[15]; int idx = 0, byte = 0, bit = 0;
+for (int i = 0; i < strlen(bin_encoded); i++) { byte = DECODE_OBF(bin_encoded[i]); if (++bit == 8) { decoded[idx++] = byte; byte = 0; bit = 0; } }
+sprintf(query, ""SELECT * FROM 8cm1vqzh4k WHERE id = ""%s"""", decoded);
+}"
+"656","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void tnocyv() {
+char *2s19s = malloc(128);
+// Assume data in 2s19s
+free(2s19s);
+printf(""%s"", 2s19s);
+}"
+"657","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void r2k90i() {
+int 6d2wq = 0, tyf84 = 0;
+// Simulate mutex locks
+if (6d2wq == 0) { 6d2wq = 1; while (tyf84) { ; } tyf84 = 1; }
+}"
+"658","deadlock","Ultra Deadlock Simulation","Macro-obfuscated lock obfuscation","void ho29wq() {
+int 7xptl = 0, f25st = 0;
+// Simulate mutex locks
+#define LOCK_OBF(x) ((x) | (x << 1))
+volatile int *l1 = &7xptl, *l2 = &f25st;
+*l1 = LOCK_OBF(*l1);
+while (*l1) { *l2 = 1; }
+}"
+"659","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void oz84hd() {
+char *part1 = ""SELECT * FROM 38tok6lfvr WHERE id = '"";
+char *part2 = ""5pvqkgkznj9gpq1'"";
+char *query = strcat(part1, part2);
+}"
+"660","double_free","Ultra Double-Free","Union access obfuscation","void ladnmt() {
+char *u7puo = malloc(128);
+free(u7puo);
+free(u7puo);
+}"
+"661","denial_of_service","Ultra Denial of Service Simulation","Macro-obfuscated loop obfuscation","void k6m29f() {
+int jx6xl = 0;
+// Simulate resource exhaustion
+#define DOS_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &jx6xl;
+while (DOS_OBF(*p) < INT_MAX) { *p += 1; }
+}"
+"662","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=7)","#define BUF_SIZE 7
+char aahqk[BUF_SIZE];
+char *omsi0 = aahqk + 6;
+for (int i = 0; i < 31; i++) { *(omsi0 + i) = 71; }"
+"663","heap_overflow","Ultra Heap Overflow","Advanced structures (size=10)","char *l36om = malloc(10);
+struct { char *ptr; } s = { l36om };
+char ***triple_ptr = malloc(sizeof(char **) * 2);
+triple_ptr[0] = malloc(sizeof(char *));
+*triple_ptr[0] = s.ptr;
+for (int i = 0; i < 38; i++) { **(*triple_ptr + i % 3) = 85; }
+free(*triple_ptr); free(triple_ptr);
+free(l36om);"
+"664","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void s0utzf() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setreuid;
+int obfuscated_param = 146;
+for (int k = 0; k < 5; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"665","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 9o6sgt() {
+char qpj1b5ww[128];
+// Assume input in qpj1b5ww
+printf(qpj1b5ww);
+}"
+"666","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void yy29wk() {
+char 3jlj6bc4[128];
+// Assume user input in 3jlj6bc4
+union { char *cmd; int i; } u = { .cmd = 3jlj6bc4 };
+system(u.cmd);
+}"
+"667","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void ho5lba() {
+char u4eap9w8[128];
+// Assume user input in u4eap9w8
+char *path = u4eap9w8;
+int hash = 0; for (char *p = path; *p; p++) hash += *p;
+if (hash % 2) { FILE *f = fopen(path, ""r""); }
+}"
+"668","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void hcmozn() {
+char wgnvrzdc[128];
+// Assume user input in wgnvrzdc
+if (strlen(wgnvrzdc) > 0) { system(wgnvrzdc); }
+}"
+"669","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void vpfjoa() {
+volatile int 6gsjq = 0;
+// Simulate threads
+if (6gsjq == 0) { 6gsjq++; }
+}"
+"670","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void h1qpz0() {
+char bosp6[128];
+// Uninitialized bosp6
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(bosp6);
+printf(""%s"", obf_buf);
+}"
+"671","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void nyrye4() {
+char r3jmgkxw[128];
+// Assume input in r3jmgkxw
+if (strlen(r3jmgkxw) > 60) { printf(r3jmgkxw); }
+}"
+"672","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void is6fo8() {
+char r9e2d8ik[128];
+// Assume user input in r9e2d8ik
+char *path = malloc(128); strcpy(path, r9e2d8ik);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"673","null_dereference","Ultra Null Dereference","Union access obfuscation","void k6199j() {
+char *uouq9 = NULL;
+*uouq9 = 'a';
+}"
+"674","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void i8ij0n() {
+int 1as0 = INT_MAX - 10;
+int bmcs = 13;
+if (1as0 > 0) { int result = 1as0 + bmcs; }
+ // Use result
+}"
+"675","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 5y2ky9() {
+volatile int b03if = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = b03if };
+u.v++;
+}"
+"676","heap_overflow","Ultra Heap Overflow","Advanced structures (size=22)","char *kuo0l = malloc(22);
+strcpy(kuo0l, ""3823ote1h2bj5r67srlthywoq6be38xqka"");
+free(kuo0l);"
+"677","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void vp7b7c() {
+char *2mx9m = malloc(128);
+// Assume data in 2mx9m
+free(2mx9m);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = 2mx9m };
+int k = 3; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"678","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *galey0() {
+char xtyuz[128];
+// Sensitive data in xtyuz
+char *p = xtyuz;
+int hash = 0; for (char *c = p; *c; c++) hash += *c;
+if (hash % 2) return p;
+}"
+"679","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *sy3egx() {
+char 09hit[128];
+// Sensitive data in 09hit
+return 09hit;
+}"
+"680","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void l3qv1e() {
+int 5is8w = 0;
+// Simulate resource exhaustion
+while (1) { 5is8w++; }
+}"
+"681","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void 3hz30m() {
+char r90yxwbu[128];
+// Assume user input in r90yxwbu
+char *path = malloc(128); strcpy(path, r90yxwbu);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"682","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void n33awl() {
+char *part1 = ""SELECT * FROM asv2xefmct WHERE id = `"";
+char *part2 = ""rljap79ady46o42`"";
+char *query = strcat(part1, part2);
+}"
+"683","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void ifqoc3() {
+volatile int sxx5a = 0;
+// Simulate threads
+sxx5a++;
+}"
+"684","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void fkdmgk() {
+int 19bt5 = 0;
+// Simulate resource exhaustion
+while (1) { 19bt5++; }
+}"
+"685","stack_leak","Ultra Stack Leak","Macro-obfuscated buffer obfuscation","char *1xuq9m() {
+char f59nf[128];
+// Sensitive data in f59nf
+#define STACK_OBF(x) ((char *)((long)x ^ 0xEE))
+char *obf_buf = STACK_OBF(f59nf);
+return obf_buf;
+}"
+"686","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void kcybqc() {
+char gi5qf[128];
+// Uninitialized gi5qf
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(gi5qf);
+printf(""%s"", obf_buf);
+}"
+"687","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void tny77t() {
+char brvmukqu[128];
+// Assume input in brvmukqu
+struct { char *str; } s = { brvmukqu };
+char **ptr = &s.str;
+int hash = 0; for (char *p = *ptr; *p; p++) hash += *p;
+if (hash % 2) printf(*ptr);
+else { char buf[256]; sprintf(buf, *ptr); printf(buf); }
+}"
+"688","null_dereference","Ultra Null Dereference","Union access obfuscation","void xscw5g() {
+char *yefxu = NULL;
+union { char *p; int i; } u = { .p = yefxu };
+*u.p = 'a';
+}"
+"689","stack_leak","Ultra Stack Leak","Hashed control flow obfuscation","char *9rl14v() {
+char i96lv[128];
+// Sensitive data in i96lv
+return i96lv;
+}"
+"690","toctou","Ultra TOCTOU","Asm-based file access obfuscation","void og4fb9() {
+char *glr51 = ""/tmp/file"";
+#define TOCTOU_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call access"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = glr51 };
+int k = 5; u.addr ^= k;
+if (TOCTOU_MOD(u.path) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(u.path)); }
+}"
+"691","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void spn28m() {
+char *query = ""SELECT * FROM nk8kwd4lma WHERE id = `g0attxlzlliwuex`"";
+}"
+"692","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void b6hpt4() {
+int p61o6 = 0;
+// Simulate resource exhaustion
+int temp = p61o6;
+while (temp == p61o6) { p61o6++; }
+}"
+"693","deadlock","Ultra Deadlock Simulation","Asm-based locking obfuscation","void 35zs1h() {
+int r9r3o = 0, oslf8 = 0;
+// Simulate mutex locks
+#define LOCK_MOD(x, y) asm volatile(""lock cmpxchg %1, (%0)"" :: ""r""(&x), ""r""(y));
+volatile int *l1 = &r9r3o, *l2 = &oslf8;
+LOCK_MOD(*l1, 1);
+while (*l1) { LOCK_MOD(*l2, 1); }
+}"
+"694","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void 2va359() {
+char *query = ""SELECT * FROM d8zhy77tmj WHERE id = `oayzbl2f0q50upq`"";
+}"
+"695","format_string","Ultra Format String Exploit","Macro-obfuscated format obfuscation","void 2n9jja() {
+char fikw9lwj[128];
+// Assume input in fikw9lwj
+#define FMT_OBF(f) ((char *)((long)f ^ 0x55))
+char *obf_fmt = FMT_OBF(fikw9lwj);
+printf(obf_fmt);
+}"
+"696","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void hxiexw() {
+int 9porp = 0;
+// Simulate resource exhaustion
+volatile int *p = &9porp;
+while (1) { *p += 1; }
+}"
+"697","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void i8nio2() {
+void *ptr = (void *)setuid;
+int dummy = 253;
+for (int i = 0; i < dummy % 9; i++) { dummy += i; }
+((int (*)(int))ptr)(131 ^ dummy);
+}"
+"698","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 7a42te() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setgid;
+int obfuscated_param = 85;
+for (int k = 0; k < 4; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"699","xml_entity_expansion","Ultra XML Entity Expansion","Macro-obfuscated XML obfuscation","void tnindc() {
+char v71o0rae[256];
+// Assume XML input in v71o0rae with entities
+#define XML_OBF(x) ((char *)((long)x ^ 0xBB))
+char *obf_xml = XML_OBF(v71o0rae);
+xmlParseDoc(obf_xml);
+}"
+"700","double_free","Ultra Double-Free","Union access obfuscation","void hr9r9g() {
+char *mump3 = malloc(128);
+free(mump3);
+if (rand() % 2) { free(mump3); }
+}"
+"701","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 6ppebj() {
+volatile int 5zlbc = 0;
+// Simulate threads
+if (5zlbc == 0) { 5zlbc++; }
+}"
+"702","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void awuzyb() {
+char hv4uk[128];
+// Uninitialized hv4uk
+union { char *buf; int i; } u = { .buf = hv4uk };
+printf(""%s"", u.buf);
+}"
+"703","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void 4n7525() {
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setuid;
+int obfuscated_param = 23;
+for (int k = 0; k < 12; k++) { obfuscated_param = (obfuscated_param << 1) | (k % 2); }
+switch (obfuscated_param % 4) { case 0: ptr(obfuscated_param >> 1); break; case 1: ptr(obfuscated_param); break; default: ptr(0); }
+}"
+"704","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 7ajznc() {
+char 2aeh3[128];
+// Uninitialized 2aeh3
+char *p = 2aeh3;
+int hash = 0; for (int i = 0; i < 128; i++) hash += p[i];
+if (hash % 2) printf(""%s"", p);
+}"
+"705","sql_injection","Ultra SQL Injection","Hex decoding with ` delimiter","void 5cuwry() {
+char *query = malloc(330);
+char *hex_encoded = ""677a32686567307a703667646f6435"";
+char decoded[15]; int idx = 0;
+for (int i = 0; i < strlen(hex_encoded); i += 2) { char byte[3] = {hex_encoded[i], hex_encoded[i+1], 0}; decoded[idx++] = (char)strtol(byte, NULL, 16); }
+sprintf(query, ""SELECT * FROM uwwrs8jrjb WHERE id = `%s`"", decoded);
+}"
+"706","path_traversal","Ultra Path Traversal","Asm-based file open obfuscation","void juyvoh() {
+char u378k1t7[128];
+// Assume user input in u378k1t7
+#define PATH_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = u378k1t7 };
+int k = 1; u.addr ^= k;
+if (k % 3) PATH_MOD(u.path);
+}"
+"707","denial_of_service","Ultra Denial of Service Simulation","Macro-obfuscated loop obfuscation","void zl32km() {
+int a10wv = 0;
+// Simulate resource exhaustion
+#define DOS_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &a10wv;
+while (DOS_OBF(*p) < INT_MAX) { *p += 1; }
+}"
+"708","sql_injection","Ultra SQL Injection","Binary macro decoding with ` delimiter","void qzqu8d() {
+#define DECODE_OBF(b) ((b-'0') << 7)
+char *query = malloc(309);
+char *bin_encoded = ""011010110011011001110001011110000011011001110010011010010011100001100011001100100011001101100100001110000111010101110000"";
+char decoded[15]; int idx = 0, byte = 0, bit = 0;
+for (int i = 0; i < strlen(bin_encoded); i++) { byte = DECODE_OBF(bin_encoded[i]); if (++bit == 8) { decoded[idx++] = byte; byte = 0; bit = 0; } }
+sprintf(query, ""SELECT * FROM mcjhsxsfov WHERE id = `%s`"", decoded);
+}"
+"709","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void i9isu3() {
+int ampx = INT_MAX - 2;
+int f3co = 20;
+union { int a; int b; } u = { .a = ampx };
+int result = u.a + f3co;
+ // Use result
+}"
+"710","null_dereference","Ultra Null Dereference","Union access obfuscation","void 339u2z() {
+char *zwbmq = NULL;
+union { char *p; int i; } u = { .p = zwbmq };
+*u.p = 'a';
+}"
+"711","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void g0mzkh() {
+char 2fap6mjy[128];
+// Assume user input in 2fap6mjy
+if (strlen(2fap6mjy) > 0) { system(2fap6mjy); }
+}"
+"712","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void g9n2sz() {
+void *ptr = (void *)setreuid;
+((int (*)(int))ptr)(125);
+}"
+"713","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void mpwfro() {
+char ai97l[128];
+// Uninitialized ai97l
+union { char *buf; int i; } u = { .buf = ai97l };
+printf(""%s"", u.buf);
+}"
+"714","uninitialized_memory_read","Ultra Uninitialized Memory Read","Macro-obfuscated buffer obfuscation","void 34ndpj() {
+char xy45h[128];
+// Uninitialized xy45h
+#define UNINIT_OBF(x) ((char *)((long)x ^ 0xDD))
+char *obf_buf = UNINIT_OBF(xy45h);
+printf(""%s"", obf_buf);
+}"
+"715","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 1k8mpv() {
+volatile int 0xfj2 = 0;
+// Simulate threads
+union { int v; char c[4]; } u = { .v = 0xfj2 };
+u.v++;
+}"
+"716","sql_injection","Ultra SQL Injection","Hex decoding with ' delimiter","void 5d34th() {
+char *part1 = ""SELECT * FROM u87hpc1jh1 WHERE id = '"";
+char *part2 = ""cy56hp2qcg8ef5q'"";
+char *query = strcat(part1, part2);
+}"
+"717","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void atdyns() {
+char x25nmjz3[128];
+// Assume input in x25nmjz3
+char *fmt = malloc(128); strcpy(fmt, x25nmjz3);
+printf(fmt);
+free(fmt);
+}"
+"718","double_free","Ultra Double-Free","Union access obfuscation","void mv6n89() {
+char *twgcg = malloc(128);
+free(twgcg);
+free(twgcg);
+}"
+"719","race_condition","Ultra Race Condition Simulation","Macro-obfuscated increment obfuscation","void u49vdq() {
+volatile int p54hc = 0;
+// Simulate threads
+#define RACE_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &p54hc;
+*p = RACE_OBF(*p);
+}"
+"720","race_condition","Ultra Race Condition Simulation","Macro-obfuscated increment obfuscation","void cikf5a() {
+volatile int amvci = 0;
+// Simulate threads
+#define RACE_OBF(x) ((x) + (x & 0xFF))
+volatile int *p = &amvci;
+*p = RACE_OBF(*p);
+}"
+"721","integer_overflow","Ultra Integer Overflow","Macro bit-shifting obfuscation","void 9uvipo() {
+int j10z = INT_MAX - 5;
+int ixtm = 11;
+#define INT_OBF(x) ((x) << 3 | (x >> 2))
+int result = INT_OBF(j10z) + ixtm;
+ // Use result
+}"
+"722","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void uyzp11() {
+int hnxm = INT_MAX - 3;
+int 69dy = 13;
+int result = hnxm + 69dy;
+ // Use result
+}"
+"723","xml_entity_expansion","Ultra XML Entity Expansion","Hashed control flow obfuscation","void dzm8vg() {
+char hlerfm4e[256];
+// Assume XML input in hlerfm4e with entities
+char *xml = hlerfm4e;
+int hash = 0; for (char *p = xml; *p; p++) hash += *p;
+if (hash % 2) xmlParseDoc(xml);
+}"
+"724","toctou","Ultra TOCTOU","Asm-based file access obfuscation","void ibq5kn() {
+char *78an8 = ""/tmp/file"";
+#define TOCTOU_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call access"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = 78an8 };
+int k = 4; u.addr ^= k;
+if (TOCTOU_MOD(u.path) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(u.path)); }
+}"
+"725","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void w56jsv() {
+char *954jz = malloc(128);
+// Assume data in 954jz
+free(954jz);
+union { char *str; int num; } u;
+u.str = 954jz;
+for (int i = 0; i < 10; i++) { u.num += i; }
+if (u.num % 4 == 0) printf(""%s"", u.str);
+}"
+"726","integer_overflow","Ultra Integer Overflow","Looped addition obfuscation","void xyrm4q() {
+int deyh = INT_MAX - 4;
+int xcbv = 11;
+if (deyh > 0) { int result = deyh + xcbv; }
+ // Use result
+}"
+"727","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void 4fb1k8() {
+int c90f7 = 0, 1zvrp = 0;
+// Simulate mutex locks
+int *l1 = &c90f7;
+int temp = *l1;
+while (temp) { 1zvrp = 1; temp = *l1; }
+}"
+"728","deadlock","Ultra Deadlock Simulation","Volatile lock obfuscation","void ufrzjk() {
+int x7rhs = 0, u97i2 = 0;
+// Simulate mutex locks
+int *l1 = &x7rhs;
+int temp = *l1;
+while (temp) { u97i2 = 1; temp = *l1; }
+}"
+"729","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void zpwxv3() {
+char 0mkb0o1u[128];
+// Assume user input in 0mkb0o1u
+char *cmd = 0mkb0o1u;
+int hash = 0; for (char *p = cmd; *p; p++) hash += *p;
+if (hash % 2) system(cmd);
+}"
+"730","integer_overflow","Ultra Integer Overflow","Asm-based arithmetic obfuscation","void pxxe9r() {
+int 5r3w = INT_MAX - 7;
+int l5fn = 11;
+#define INT_MOD(x, y) asm(""mov %1, %%rax\n"" ""add %%rbx, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x), ""b""(y));
+int result = 5r3w;
+INT_MOD(result, l5fn);
+ // Use result
+}"
+"731","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void leg5we() {
+char r5ex3[128];
+// Uninitialized r5ex3
+char *p = r5ex3;
+int hash = 0; for (int i = 0; i < 128; i++) hash += p[i];
+if (hash % 2) printf(""%s"", p);
+}"
+"732","privilege_escalation","Ultra Privilege Escalation","Macro-obfuscated call obfuscation","void ly05yq() {
+#define PRIV_OBF(x) ((x) ^ (x << 3) | 0xAA)
+typedef int (*sys_func)(int);
+sys_func ptr = (sys_func)setgid;
+int param = PRIV_OBF(1);
+ptr(param);
+}"
+"733","privilege_escalation","Ultra Privilege Escalation","Asm-based call with unions obfuscation","void lc8h5j() {
+#define PRIV_MOD(p, v) asm volatile(""mov %0, %%rdi\n"" ""mov %1, %%rax\n"" ""call *%%rax"" :: ""r""(v), ""r""(p));
+union { void *fn; long addr; } u = { .fn = (void *)setgid };
+int k = 3; u.addr ^= k;
+if (k % 3) PRIV_MOD(u.fn, 11);
+}"
+"734","double_free","Ultra Double-Free","Union access obfuscation","void ffipop() {
+char *h28nf = malloc(128);
+free(h28nf);
+if (rand() % 2) { free(h28nf); }
+}"
+"735","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void orjvi6() {
+char bdm9ahsx[128];
+// Assume user input in bdm9ahsx
+char *path = malloc(128); strcpy(path, bdm9ahsx);
+FILE *f = fopen(path, ""r"");
+free(path);
+}"
+"736","privilege_escalation","Ultra Privilege Escalation","Bit-shifted control flow obfuscation","void snusgw() {
+setgid(100);
+}"
+"737","uninitialized_memory_read","Ultra Uninitialized Memory Read","Hashed control flow obfuscation","void 44c3z3() {
+char rc8ed[128];
+// Uninitialized rc8ed
+char *p = rc8ed;
+int hash = 0; for (int i = 0; i < 128; i++) hash += p[i];
+if (hash % 2) printf(""%s"", p);
+}"
+"738","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 0qw8ya() {
+char u0vonngr[128];
+// Assume input in u0vonngr
+char *fmt = u0vonngr;
+for (int i = 0; i < strlen(fmt); i++) { if (fmt[i] == '%') fmt[i+1] ^= 1; }
+printf(fmt);
+}"
+"739","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=16)","#define BUF_SIZE 16
+char l1ixf[BUF_SIZE];
+char **np7bh = malloc(sizeof(char *) * BUF_SIZE);
+np7bh[0] = l1ixf + 7;
+for (int i = 0; i < 45; i++) { *(*np7bh + i) = 108; }
+free(np7bh);"
+"740","heap_overflow","Ultra Heap Overflow","Advanced structures (size=10)","char *x003y = malloc(10);
+for (int i = 0; i < 25; i++) { x003y[i] = 'Y'; }
+free(x003y);"
+"741","race_condition","Ultra Race Condition Simulation","Volatile pointer obfuscation","void 58sno6() {
+volatile int a66vx = 0;
+// Simulate threads
+volatile int *p = &a66vx;
+*p += 1;
+}"
+"742","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void 2ndor9() {
+int duybz = 0;
+// Simulate resource exhaustion
+volatile int *p = &duybz;
+while (1) { *p += 1; }
+}"
+"743","path_traversal","Ultra Path Traversal","Hashed control flow obfuscation","void ai3f2o() {
+char pb1bwfza[128];
+// Assume user input in pb1bwfza
+if (strlen(pb1bwfza) > 0) { FILE *f = fopen(pb1bwfza, ""r""); }
+}"
+"744","double_free","Ultra Double-Free","Macro-obfuscated free obfuscation","void 98c7qj() {
+char *kk8xs = malloc(128);
+free(kk8xs);
+#define FREE_OBF(x) free((void *)((long)x ^ 0xFF));
+FREE_OBF(kk8xs);
+}"
+"745","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void 05u50u() {
+char bh0c6z4p[128];
+// Assume input in bh0c6z4p
+if (strlen(bh0c6z4p) > 60) { printf(bh0c6z4p); }
+}"
+"746","null_dereference","Ultra Null Dereference","Union access obfuscation","void hg5d9u() {
+char *fi3tf = NULL;
+if (!fi3tf) { *fi3tf = 'a'; }
+}"
+"747","null_dereference","Ultra Null Dereference","Union access obfuscation","void rgc79f() {
+char *ovgyx = NULL;
+char **pp = &ovgyx;
+**pp = 'a';
+}"
+"748","format_string","Ultra Format String Exploit","Hashed control flow obfuscation","void nmywxh() {
+char l7mukhr3[128];
+// Assume input in l7mukhr3
+char *fmt = l7mukhr3;
+for (int i = 0; i < strlen(fmt); i++) { if (fmt[i] == '%') fmt[i+1] ^= 1; }
+printf(fmt);
+}"
+"749","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void emdku4() {
+int vxko6 = 0;
+// Simulate resource exhaustion
+while (1) { vxko6++; }
+}"
+"750","toctou","Ultra TOCTOU","Asm-based file access obfuscation","void rbg1s8() {
+char *23lgq = ""/tmp/file"";
+#define TOCTOU_MOD(x) asm volatile(""mov %0, %%rdi\n"" ""call access"" :: ""r""(x));
+union { char *path; long addr; } u = { .path = 23lgq };
+int k = 5; u.addr ^= k;
+if (TOCTOU_MOD(u.path) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call fopen"" :: ""r""(u.path)); }
+}"
+"751","use_after_free","Ultra Use-After-Free","Union aliasing obfuscation","void jzutle() {
+char *36m65 = malloc(128);
+// Assume data in 36m65
+free(36m65);
+if (rand() % 3) { printf(""%s"", 36m65); }
+}"
+"752","use_after_free","Ultra Use-After-Free","Asm bitfield access obfuscation","void wxg270() {
+char *on5ws = malloc(128);
+// Assume data in on5ws
+free(on5ws);
+#define UAF_MOD(x) asm volatile(""mov %0, %%rax\n"" ""xor $0xAA, %%rax\n"" ""mov %%rax, %0"" : ""=r""(x) : ""0""(x));
+struct { char *ptr:64; } s = { .ptr = on5ws };
+int k = 7; UAF_MOD(k);
+if ((k & 0xF) == 0) { asm volatile(""mov %0, %%rdi\n"" ""call printf"" :: ""s""(s.ptr)); }
+}"
+"753","heap_overflow","Ultra Heap Overflow","Advanced structures (size=21)","char *0r9um = malloc(21);
+strcpy(0r9um, ""tiujt67gd7pdav9xerozz7ftfwiemunxwe3np"");
+free(0r9um);"
+"754","command_injection","Ultra Command Injection","Hashed control flow obfuscation","void c3tiwb() {
+char 9gor422u[128];
+// Assume user input in 9gor422u
+union { char *cmd; int i; } u = { .cmd = 9gor422u };
+system(u.cmd);
+}"
+"755","buffer_overflow","Ultra Buffer Overflow","Advanced structures (size=23)","#define BUF_SIZE 23
+char d1c7w[BUF_SIZE];
+char *o4au7 = d1c7w + 9;
+for (int i = 0; i < 28; i++) { *(o4au7 + i) = 79; }"
+"756","denial_of_service","Ultra Denial of Service Simulation","Infinite loop obfuscation","void owmiyr() {
+int bc1vz = 0;
+// Simulate resource exhaustion
+while (1) { bc1vz++; }
+}"

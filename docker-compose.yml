@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: ./frontend_flask
+    ports:
+      - "3001:3000"
+    depends_on:
+      - generator
+      - trainer
+      - detector
+  generator:
+    build: ./Vuln_Snippet_Generator
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./Vuln_Snippet_Generator/Datasets:/app/datasets
+
+  trainer:
+    build: ./MFRL_Trainer
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./Vuln_Snippet_Generator/Datasets:/app/datasets
+      - ./Testing Real Datasets:/app/Testing Real Datasets
+      - trained_models:/app/artifacts
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+
+  detector:
+    build: ./Vulnerability_Detector
+    ports:
+      - "7861:7860"
+    volumes:
+      - trained_models:/app/Trained Models:ro
+      - ./MFRL_Trainer/Trained Models:/app/MFRL_Trainer/Trained Models:ro
+      - ./Uploaded_Trained_Models:/app/Uploaded_Trained_Models
+
+volumes:
+  datasets:
+  testing_datasets:
+  trained_models:

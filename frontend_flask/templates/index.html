@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>poly_vul_det</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #000 0%, #222 100%);
+      color: #fff;
+      font-family: monospace, Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      font-size: 3em;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #fff 30%, #000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px #000a);
+      margin-top: 1.2em;
+      margin-bottom: 0.2em;
+    }
+    .subtitle {
+      text-align: center;
+      color: #fff;
+      font-size: 1.1em;
+      letter-spacing: 0.15em;
+      background: #000;
+      border-radius: 8px;
+      padding: 0.5em 1.5em;
+      border: 1.5px solid #fff2;
+      box-shadow: 0 2px 12px #000a;
+      opacity: 0.85;
+      margin: 0 auto 2em auto;
+      display: inline-block;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3em;
+      margin-top: 2em;
+    }
+    .card {
+      background: linear-gradient(135deg, #111 60%, #222 100%);
+      border-left: 4px solid #fff;
+      border-right: 4px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px #000b, 0 1.5px 0 #fff1;
+      padding: 2em;
+      min-width: 260px;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1em;
+      transition: transform 0.2s;
+      transform: scale(1.03);
+    }
+    .card h2 {
+      color: #fff;
+      margin-bottom: 0.5em;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 2em;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px #000a;
+    }
+    .card p {
+      color: #eee;
+      text-align: center;
+      min-height: 3em;
+      font-size: 1.1em;
+      font-family: monospace;
+      opacity: 0.8;
+    }
+    .card a {
+      display: inline-block;
+      background: linear-gradient(90deg, #fff 60%, #000 100%);
+      color: #000;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px #fff2;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 1.1em;
+      margin-top: 2em;
+      letter-spacing: 0.08em;
+      border-radius: 8px;
+      padding: 0.8em 2em;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .card a:hover {
+      background: #fff;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">poly_vul_det</div>
+  <div class="subtitle">Multi-Service Vulnerability Platform</div>
+  <div class="grid">
+    {% for service in services %}
+    <div class="card">
+      <h2>{{ service.name }}</h2>
+      <p>{{ service.desc }}</p>
+      <a href="/open/{{ service.name }}" target="_blank">Open {{ service.name }}</a>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

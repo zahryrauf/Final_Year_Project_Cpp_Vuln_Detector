@@ -1,0 +1,2 @@
+# Ignore large model files
+MFRL_Trainer/Trained Models/*.pkl
